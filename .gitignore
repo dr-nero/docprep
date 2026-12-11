@@ -11,6 +11,7 @@ node_modules/
 dist/
 .venv/
 __pycache__/
-# intermediate video render artifacts (keep final MP4s in 03_pitch/)
+# video deliverables and intermediate render artifacts (keep repo under 50 MB)
+03_pitch/*.mp4
 03_pitch/video_build/
 03_pitch/video_assets/
