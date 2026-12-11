@@ -1,0 +1,13 @@
+.DS_Store
+# event PDFs contain a personal registration page; the repo is public
+00_inbox/*.pdf
+_archive/
+# models, secrets, build output
+*.gguf
+*.litertlm
+.env
+.env.*
+node_modules/
+dist/
+.venv/
+__pycache__/
