@@ -1,0 +1,31 @@
+# Pre-event boilerplate: containers for the agent runtime and local STT.
+# The LLM/VLM is served by Lemonade natively on the host (see README).
+services:
+  agent:
+    build: ./agent
+    env_file:
+      - path: .env
+        required: false
+    # Host networking so the container can reach Lemonade on localhost
+    # (Lemonade binds to 127.0.0.1 by default). Linux only; see README for
+    # Docker Desktop (Windows/macOS).
+    network_mode: host
+    volumes:
+      - ./scripts:/app/scripts:ro
+      - ./samples:/app/samples
+      - ./data:/app/data
+    command: ["sleep", "infinity"]
+    depends_on:
+      - whisper
+
+  whisper:
+    build: ./whisper
+    environment:
+      WHISPER_MODEL: ${WHISPER_MODEL:-small}
+    ports:
+      - "127.0.0.1:${WHISPER_PORT:-9010}:9000"
+    volumes:
+      - whisper-models:/root/.cache/huggingface
+
+volumes:
+  whisper-models:
