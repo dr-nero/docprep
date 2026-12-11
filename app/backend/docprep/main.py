@@ -1,11 +1,13 @@
 """DocPrep backend. Contract: 01_plan/plan.md. All state is in memory and gone on wipe or restart."""
 import json
 import logging
+import os
 from dataclasses import dataclass, field
 
 from fastapi import FastAPI, File, Form, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from . import config, documents, llm, prompts, sheet as sheets
@@ -228,3 +230,9 @@ async def upload(session_id: str = Form(...), file: UploadFile = File(...)) -> d
 async def wipe(session_id: str) -> dict:
     SESSIONS.pop(session_id, None)
     return {"wiped": True}
+
+
+# In the Docker image the built frontend is served from here, so one port carries UI and API.
+# Mounted last: the /api routes above take precedence.
+if (_static := os.environ.get("DOCPREP_STATIC_DIR")) and os.path.isdir(_static):
+    app.mount("/", StaticFiles(directory=_static, html=True), name="web")

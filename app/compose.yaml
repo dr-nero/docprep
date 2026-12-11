@@ -1,0 +1,28 @@
+# DocPrep on the AMD laptop (Linux). The model server (Lemonade) runs on the host, not in Docker.
+#
+#   docker compose up --build -d      then open http://localhost:8000
+#   docker compose --profile stub up  the same with a stand-in model (canned answers), no Lemonade needed
+#
+# Host networking lets the container reach Lemonade on localhost:13305 without reconfiguring it.
+# It works on Linux. On macOS or Windows use the `docker run -p` command from DOCKER.md instead.
+services:
+  docprep:
+    build: .
+    image: docprep:latest
+    network_mode: host
+    environment:
+      # 127.0.0.1 = only this laptop. Set HOST=0.0.0.0 to open the app from a phone on the same network.
+      HOST: ${HOST:-127.0.0.1}
+      PORT: ${PORT:-8000}
+      DOCPREP_LLM_BASE_URL: ${DOCPREP_LLM_BASE_URL:-http://localhost:13305/api/v1}
+      DOCPREP_MODEL: ${DOCPREP_MODEL:-}
+      DOCPREP_EXTRA_BODY: ${DOCPREP_EXTRA_BODY:-{}}
+      DOCPREP_VISION: ${DOCPREP_VISION:-1}
+      DOCPREP_IMAGE_SAMPLE_FALLBACK: ${DOCPREP_IMAGE_SAMPLE_FALLBACK:-1}
+    restart: unless-stopped
+
+  stub-llm:
+    profiles: ["stub"]
+    image: docprep:latest
+    network_mode: host
+    command: ["uvicorn", "dev.stub_llm:app", "--host", "127.0.0.1", "--port", "13305"]
