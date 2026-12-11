@@ -1,0 +1,31 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --color-ground: #f4f7f6;
+  --color-surface: #ffffff;
+  --color-ink: #12211f;
+  --color-ink-soft: #33423f;
+  --color-muted: #51615e;
+  --color-accent: #0f6b5e;
+  --color-accent-dark: #0a4f45;
+  --color-tint: #e1f0ec;
+  --color-line: #c5d2ce;
+  --color-line-soft: #dce5e2;
+  --color-ok: #1e9e6a;
+  --color-warn: #f2a33a;
+  --color-warn-bg: #fff1d6;
+  --color-warn-fg: #7a4700;
+  --color-danger: #a3261b;
+  --animate-slide-in: dp-slide 0.25s ease;
+  --animate-fade-in: dp-fade 0.3s ease;
+  --animate-dot: dp-pulse 1.2s ease-in-out infinite;
+  @keyframes dp-slide { from { transform: translateX(100%); } to { transform: translateX(0); } }
+  @keyframes dp-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes dp-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.6); opacity: 0.5; } }
+}
+
+html, body, #root { height: 100%; }
+body { margin: 0; background: #dfe7e4; color: var(--color-ink); font-family: var(--font-sans); }
+button { cursor: pointer; }

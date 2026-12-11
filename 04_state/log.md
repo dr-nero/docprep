@@ -25,3 +25,10 @@ last_updated: 2026-12-11
 - Plan written: `01_plan/plan.md` (decisions, journey, Talk Sheet limits, architecture, contract changes).
 - Mockup updated at the same link: landing screen, four doctor types with their own reasons and symptom chips, jump-to-chat box, full-screen one-screen Talk Sheet (max 4 questions, 3 reminders). The grey placeholder box Niels placed on the reason screen was replaced by the jump-to-chat box.
 - Pushed `main` to `origin`.
+
+## 15:05 – Claude Fable 5.2 – Frontend built
+
+- `app/frontend` built (React, TypeScript, Vite, Tailwind v4, bundled Inter font): landing, visit reason, symptoms, building, chat, Talk Sheet, top bar. Core by the main session, screens and providers by five parallel subagents.
+- `LocalInferenceProvider` with `MockProvider` (scripted, default) and `BackendProvider` (`/api/*`, `VITE_PROVIDER=backend`). Chat stream format assumed to be plain text; to confirm with the backend.
+- Checked: type-check and production build clean; full flow clicked through in headless Chrome at 390×844 on the mock (intake, starter prompt, file upload, free text, sheet, wipe, jump into chat); Talk Sheet fits without scrolling; no requests leave localhost.
+- Not committed or pushed yet. `BackendProvider` is untested (no backend exists).

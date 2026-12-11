@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DocPrep waiting-room flow</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0F6B5E}a:hover{color:#0A4F45}
+button{font-family:inherit;cursor:pointer}
+input,textarea{font-family:inherit}
+@keyframes dp-slide{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@keyframes dp-fade{from{opacity:0}to{opacity:1}}
+@keyframes dp-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.5}}
+@keyframes dp-spin{to{transform:rotate(360deg)}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; display: flex; flex-direction: column; background: #F4F7F6; color: #12211F; font-family: Inter, system-ui, sans-serif">
+
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px; background: #FFFFFF; border-bottom: 1px solid #DCE5E2">
+    <div style="display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; background: #E1F0EC; font-size: 12px; font-weight: 600; color: #0A4F45">
+      <span style="width: 8px; height: 8px; border-radius: 50%; background: #1E9E6A"></span>
+      On-Device
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px">
+      <button onClick="{{ attachFile }}" style="position: relative; display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid #C5D2CE; background: #FFFFFF; color: #12211F; font-size: 14px; font-weight: 600">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l9-9a3.7 3.7 0 0 1 5.2 5.2l-9 9a1.8 1.8 0 0 1-2.6-2.6l8.3-8.3"></path></svg>
+        File
+        <sc-if value="{{ hasFile }}" hint-placeholder-val="{{ false }}">
+          <span style="position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; border-radius: 10px; background: #0F6B5E; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">1</span>
+        </sc-if>
+      </button>
+      <button onClick="{{ openSheet }}" style="position: relative; display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid #0F6B5E; background: #0F6B5E; color: #FFFFFF; font-size: 14px; font-weight: 600">
+        <sc-if value="{{ syncing }}" hint-placeholder-val="{{ false }}">
+          <span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; border: 2px solid #9FD3C8; border-top-color: #FFFFFF; animation: dp-spin 0.8s linear infinite"></span>
+        </sc-if>
+        <sc-if value="{{ notSyncing }}" hint-placeholder-val="{{ true }}">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg>
+        </sc-if>
+        {{ sheetLabel }}
+        <sc-if value="{{ sheetDot }}" hint-placeholder-val="{{ false }}">
+          <span aria-label="Updated" role="img" style="position: absolute; top: -4px; right: -4px; width: 12px; height: 12px; border-radius: 50%; background: #F2A33A; border: 2px solid #FFFFFF; animation: dp-pulse 1.2s ease-in-out infinite"></span>
+        </sc-if>
+      </button>
+    </div>
+  </div>
+
+  <sc-if value="{{ isLanding }}" hint-placeholder-val="{{ true }}">
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 22px; padding: 32px 20px 20px">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <h1 style="margin: 0; font-size: 34px; line-height: 1.15; font-weight: 700">Hello</h1>
+        <label for="dp-name" style="font-size: 14px; font-weight: 600; color: #51615E">What should we call you?</label>
+        <input id="dp-name" value="{{ name }}" onChange="{{ onName }}" placeholder="First name" style="height: 52px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; border: 1px solid #C5D2CE; background: #FFFFFF; font-size: 18px; color: #12211F">
+      </div>
+      <sc-if value="{{ showClinic }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 6px; padding: 18px 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #C5D2CE">
+          <div style="font-size: 12px; font-weight: 600; color: #51615E">From the waiting-room QR code or your Doctolib booking</div>
+          <div style="font-size: 20px; font-weight: 700; line-height: 1.25">Welcome to Praxis Lindenhof</div>
+          <div style="font-size: 15px; color: #51615E">General practice · sample clinic</div>
+          <button onClick="{{ changeSpec }}" style="align-self: flex-start; min-height: 44px; padding: 0; border: none; background: none; font-size: 14px; font-weight: 600; color: #0F6B5E">Seeing a different doctor?</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ showPicker }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <div style="font-size: 14px; font-weight: 600">What kind of doctor are you seeing?</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{ specChips }}" as="c" hint-placeholder-count="4">
+              <button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 600; border: 1px solid {{ c.bd }}; background: {{ c.bg }}; color: {{ c.fg }}">{{ c.label }}</button>
+            </sc-for>
+          </div>
+          <input aria-label="Other type of doctor" value="{{ otherSpec }}" onChange="{{ onOther }}" placeholder="Or type it, e.g. Neurology" style="height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; border: 1px solid #C5D2CE; background: #FFFFFF; font-size: 15px; color: #12211F">
+        </div>
+      </sc-if>
+      <div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px">
+        <button onClick="{{ start }}" style="min-height: 54px; border-radius: 14px; border: none; background: #0F6B5E; color: #FFFFFF; font-size: 17px; font-weight: 700">Get ready for my appointment</button>
+        <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #51615E">Everything stays on this device. DocPrep helps you prepare and does not diagnose.</p>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isReason }}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 20px; padding: 16px 20px 20px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <button onClick="{{ backToLanding }}" style="align-self: flex-start; min-height: 44px; padding: 0; border: none; background: none; font-size: 13px; font-weight: 600; color: #0F6B5E">Back · Step 1 of 2 · {{ specLabel }}</button>
+        <h1 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700">{{ reasonTitle }}</h1>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <sc-for list="{{ reasons }}" as="r" hint-placeholder-count="4">
+          <button onClick="{{ r.pick }}" style="display: flex; align-items: center; justify-content: space-between; text-align: left; padding: 18px 16px; border-radius: 16px; border: 1px solid #C5D2CE; background: #FFFFFF; color: #12211F">
+            <span style="display: flex; flex-direction: column; gap: 4px">
+              <span style="font-size: 17px; font-weight: 600">{{ r.label }}</span>
+              <span style="font-size: 14px; color: #51615E">{{ r.hint }}</span>
+            </span>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#51615E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+          </button>
+        </sc-for>
+      </div>
+      <div style="margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 16px; border-radius: 16px; border: 1px dashed #9DB3AD; text-align: center">
+        <div style="font-size: 15px; line-height: 1.4; color: #51615E">Rather explain it in your own words?</div>
+        <button onClick="{{ skip }}" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1px solid #0F6B5E; background: #FFFFFF; color: #0A4F45; font-size: 16px; font-weight: 700">Jump straight into chat</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isSymptoms }}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 18px; padding: 24px 20px 20px; overflow-y: auto">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <button onClick="{{ backToReason }}" style="align-self: flex-start; min-height: 44px; padding: 0; border: none; background: none; font-size: 13px; font-weight: 600; color: #0F6B5E">Back · Step 2 of 2 · {{ visit }}</button>
+        <h1 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700">What are you noticing?</h1>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{ chips }}" as="c" hint-placeholder-count="6">
+          <button onClick="{{ c.toggle }}" aria-pressed="{{ c.on }}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 600; border: 1px solid {{ c.bd }}; background: {{ c.bg }}; color: {{ c.fg }}">{{ c.label }}</button>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <div style="font-size: 14px; font-weight: 600">For how long?</div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{ durations }}" as="d" hint-placeholder-count="3">
+            <button onClick="{{ d.pick }}" aria-pressed="{{ d.on }}" style="min-height: 44px; border-radius: 12px; font-size: 15px; font-weight: 600; border: 1px solid {{ d.bd }}; background: {{ d.bg }}; color: {{ d.fg }}">{{ d.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <label for="dp-worry" style="font-size: 14px; font-weight: 600">What's worrying you most today?</label>
+        <textarea id="dp-worry" rows="3" value="{{ worry }}" onChange="{{ onWorry }}" placeholder="One or two sentences are enough" style="box-sizing: border-box; width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #C5D2CE; background: #FFFFFF; font-size: 15px; line-height: 1.4; color: #12211F; resize: none"></textarea>
+      </div>
+      <button onClick="{{ build }}" style="margin-top: auto; min-height: 54px; border-radius: 14px; border: none; background: #0F6B5E; color: #FFFFFF; font-size: 17px; font-weight: 700">Build My Talk Sheet</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isBuilding }}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 32px; text-align: center">
+      <span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; border: 4px solid #C9E2DC; border-top-color: #0F6B5E; animation: dp-spin 0.9s linear infinite"></span>
+      <div style="font-size: 18px; font-weight: 600">Drafting your doctor brief locally...</div>
+      <div style="font-size: 14px; color: #51615E">No data leaves this device.</div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isChat }}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+      <div style="margin: 12px 16px 0; padding: 12px 14px; border-radius: 12px; background: #E1F0EC; font-size: 13px; line-height: 1.45; color: #0A4F45">{{ banner }}</div>
+      <div id="dp-chat" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px">
+        <sc-for list="{{ messages }}" as="m" hint-placeholder-count="2">
+          <sc-if value="{{ m.isBot }}" hint-placeholder-val="{{ true }}">
+            <div style="align-self: flex-start; max-width: 300px; padding: 12px 14px; border-radius: 16px 16px 16px 4px; background: #FFFFFF; border: 1px solid #DCE5E2; font-size: 15px; line-height: 1.5; animation: dp-fade 0.3s ease">{{ m.text }}</div>
+          </sc-if>
+          <sc-if value="{{ m.isUser }}" hint-placeholder-val="{{ false }}">
+            <div style="align-self: flex-end; max-width: 280px; padding: 12px 14px; border-radius: 16px 16px 4px 16px; background: #0F6B5E; color: #FFFFFF; font-size: 15px; line-height: 1.5">{{ m.text }}</div>
+          </sc-if>
+          <sc-if value="{{ m.isFile }}" hint-placeholder-val="{{ false }}">
+            <div style="align-self: flex-end; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #FFFFFF; border: 1px solid #C5D2CE">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F6B5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg>
+              <span style="display: flex; flex-direction: column; gap: 2px">
+                <span style="font-size: 14px; font-weight: 600">{{ m.text }}</span>
+                <span style="font-size: 12px; color: #51615E">Parsed locally</span>
+              </span>
+            </div>
+          </sc-if>
+          <sc-if value="{{ m.isPill }}" hint-placeholder-val="{{ false }}">
+            <div style="align-self: center; display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #FFF1D6; color: #7A4700; font-size: 12px; font-weight: 600; animation: dp-fade 0.3s ease">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>
+              {{ m.text }}
+            </div>
+          </sc-if>
+        </sc-for>
+        <sc-if value="{{ typing }}" hint-placeholder-val="{{ false }}">
+          <div style="align-self: flex-start; padding: 12px 14px; border-radius: 16px 16px 16px 4px; background: #FFFFFF; border: 1px solid #DCE5E2; font-size: 14px; color: #51615E">Thinking locally...</div>
+        </sc-if>
+        <sc-if value="{{ showStarters }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 4px">
+            <sc-for list="{{ starters }}" as="s" hint-placeholder-count="3">
+              <button onClick="{{ s.pick }}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #0F6B5E; background: #FFFFFF; color: #0A4F45; font-size: 14px; font-weight: 600">{{ s.label }}</button>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+      <form onSubmit="{{ send }}" style="display: flex; gap: 8px; padding: 10px 16px 6px; background: #FFFFFF; border-top: 1px solid #DCE5E2">
+        <input aria-label="Message" value="{{ draft }}" onChange="{{ onDraft }}" placeholder="Tell me more while you wait" style="flex: 1; min-width: 0; height: 46px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; border: 1px solid #C5D2CE; font-size: 15px; color: #12211F">
+        <button type="submit" aria-label="Send" style="width: 46px; height: 46px; border-radius: 12px; border: none; background: #0F6B5E; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </button>
+      </form>
+      <div style="padding: 0 16px 10px; background: #FFFFFF; font-size: 12px; color: #51615E">Preparation aid. Not a diagnosis.</div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; box-sizing: border-box; overflow-y: auto; background: #FFFFFF; padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; animation: dp-slide 0.25s ease">
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <div style="display: flex; align-items: baseline; gap: 8px">
+          <h2 style="margin: 0; font-size: 24px; font-weight: 700">{{ sheetTitle }}</h2>
+          <sc-if value="{{ hasSheet }}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; font-weight: 600; color: #51615E">v{{ version }}</span></sc-if>
+        </div>
+        <button onClick="{{ closeSheet }}" aria-label="Close" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #C5D2CE; background: #FFFFFF; color: #12211F; display: flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+
+      <sc-if value="{{ noSheet }}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #51615E">Your Talk Sheet appears here after the two intake steps, or as soon as you start chatting.</p>
+      </sc-if>
+
+      <sc-if value="{{ hasSheet }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #0A4F45">30-second opening</div>
+            <p style="margin: 0; font-size: 17px; line-height: 1.35; font-weight: 500">{{ opening }}</p>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #0A4F45; padding-bottom: 4px">Top 4 questions to ask</div>
+            <sc-for list="{{ questions }}" as="q" hint-placeholder-count="4">
+              <label style="display: flex; align-items: flex-start; gap: 12px; min-height: 44px; font-size: 15px; line-height: 1.35; color: {{ q.fg }}">
+                <input type="checkbox" checked="{{ q.checked }}" onChange="{{ q.toggle }}" style="flex: none; width: 24px; height: 24px; margin: 0; accent-color: #0F6B5E">
+                <span>{{ q.text }} <sc-if value="{{ q.isNew }}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; padding: 1px 7px; border-radius: 999px; background: #FFF1D6; color: #7A4700; font-size: 11px; font-weight: 700; vertical-align: middle">New</span></sc-if></span>
+              </label>
+            </sc-for>
+          </div>
+          <sc-if value="{{ hasInsights }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #0A4F45; padding-bottom: 2px">Key lab notes</div>
+              <sc-for list="{{ insights }}" as="i" hint-placeholder-count="2">
+                <div style="font-size: 14px; line-height: 1.4; color: #33423F"><b style="color: #12211F">{{ i.marker }}</b> {{ i.plain }}</div>
+              </sc-for>
+              <div style="font-size: 12px; color: #51615E">Questions to clarify, not a diagnosis.</div>
+            </div>
+          </sc-if>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #0A4F45">Don't forget to mention</div>
+            <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.35">
+              <sc-for list="{{ reminders }}" as="r" hint-placeholder-count="3">
+                <li>{{ r.text }} <sc-if value="{{ r.isNew }}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; padding: 1px 7px; border-radius: 999px; background: #FFF1D6; color: #7A4700; font-size: 11px; font-weight: 700; vertical-align: middle">New</span></sc-if></li>
+              </sc-for>
+            </ul>
+          </div>
+        </div>
+      </sc-if>
+
+      <button onClick="{{ wipe }}" style="margin-top: auto; flex: none; min-height: 44px; border-radius: 12px; border: 1px solid #A3261B; background: #FFFFFF; color: #A3261B; font-size: 15px; font-weight: 700">Wipe Session · clears chat, files and sheet</button>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"clinicKnown":{"editor":"boolean","default":true},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.timers = [];
+    this.state = this.fresh();
+  }
+  fresh() {
+    return { screen: 'landing', name: '', specialty: 'General practice', otherSpec: '', pickSpec: false, skipped: false, visit: '', symptoms: [], duration: '', worry: '', draft: '', messages: [], typing: false, syncing: false, sheetOpen: false, sheetDot: false, hasFile: false, startersUsed: false, sheet: null };
+  }
+  later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
+  componentWillUnmount() { this.timers.forEach(clearTimeout); }
+  componentDidUpdate() {
+    const el = document.getElementById('dp-chat');
+    if (el) el.scrollTop = el.scrollHeight;
+  }
+  specs() {
+    const r = (label, hint) => ({ label, hint });
+    return {
+      'General practice': { reasons: [r('New Symptom', 'Something started or changed'), r('Follow-Up', 'Back about a known issue'), r('Lab Results', 'Talking through test results'), r('Routine Checkup', 'A regular visit')], chips: ['Fatigue', 'Pain', 'Headache', 'Brain fog', 'Sleep issues', 'Stomach'] },
+      'Dermatology': { reasons: [r('New Skin Change', 'A rash, spot or irritation'), r('Mole Check', 'Something looks different'), r('Follow-Up', 'Back about a known condition'), r('Test Results', 'Biopsy or lab results')], chips: ['Rash', 'Itching', 'Mole change', 'Acne', 'Dry skin', 'Hair loss'] },
+      'Cardiology': { reasons: [r('New Symptom', 'Something started or changed'), r('Follow-Up', 'Back about a known condition'), r('Test Results', 'ECG, echo or lab results'), r('Routine Check', 'A regular heart check')], chips: ['Palpitations', 'Short of breath', 'Chest discomfort', 'Dizziness', 'Swollen legs', 'Fatigue'] },
+      'Orthopaedics': { reasons: [r('New Pain or Injury', 'Something started or happened'), r('Follow-Up', 'Back about a known issue'), r('Imaging Results', 'X-ray or MRI results'), r('Before or After Surgery', 'Preparation or recovery')], chips: ['Back pain', 'Knee', 'Shoulder', 'Stiffness', 'Numbness', 'Swelling'] }
+    };
+  }
+  cur() { const all = this.specs(); return all[this.state.specialty] || all['General practice']; }
+  capQ(list) {
+    const out = list.slice();
+    while (out.length > 4) {
+      let k = -1;
+      out.forEach((q, n) => { if (q.id[0] === 'q' && !q.checked) k = n; });
+      out.splice(k < 0 ? out.length - 1 : k, 1);
+    }
+    return out;
+  }
+  capR(list) { return list.length > 3 ? list.slice(list.length - 3) : list; }
+  skip() {
+    this.setState((s) => {
+      const st = { ...s, skipped: true, symptoms: [], worry: '' };
+      return { screen: 'chat', skipped: true, sheet: this.makeSheet(st),
+        messages: [{ kind: 'bot', text: (s.name.trim() ? 'Hi ' + s.name.trim() + '. ' : '') + "Tell me in your own words what brings you in. I'll build your Talk Sheet as we talk." }] };
+    });
+  }
+  labItems() {
+    return {
+      questions: [
+        { id: 'lab1', text: 'My TSH is slightly elevated at 4.85 mIU/L. Should we check fT3 and fT4?', checked: false, isNew: true },
+        { id: 'lab2', text: 'My ferritin is low (11 ng/mL) even though hemoglobin is normal. Could this explain my fatigue?', checked: false, isNew: true }
+      ],
+      insights: [
+        { marker: 'Ferritin: 11.0 ng/mL (low)', plain: 'Stored iron. Low reserves can cause tiredness.' },
+        { marker: 'TSH: 4.85 mIU/L (slightly high)', plain: 'Thyroid control signal. Often followed up with fT3 and fT4.' }
+      ],
+      reminders: [{ text: 'Any iron or vitamin D supplements you take', isNew: true }]
+    };
+  }
+  makeSheet(s) {
+    const sym = s.symptoms.map((x) => x.toLowerCase());
+    const list = sym.length > 1 ? sym.slice(0, -1).join(', ') + ' and ' + sym[sym.length - 1] : sym[0];
+    const dur = { Days: 'a few days', Weeks: 'several weeks', Months: 'several months' }[s.duration];
+    let opening = sym.length ? "I've been dealing with " + list + (dur ? ' for ' + dur : '') + '.' : s.skipped ? "I'd like to talk through what brought me here today." : "I'm here for: " + s.visit.toLowerCase() + '.';
+    if (s.worry.trim()) opening += ' What worries me most: ' + s.worry.trim().slice(0, 70).replace(/[.!?]+$/, '') + '.';
+    if (!s.skipped) opening += s.visit.indexOf('Results') >= 0 ? " I'd like to go through my recent results with you." : " I'd like to understand what could be behind it and what we should check.";
+    const sheet = {
+      version: 1, opening,
+      questions: [
+        { id: 'q1', text: 'What could be causing this, and what should we rule out first?', checked: false, isNew: false },
+        { id: 'q2', text: 'Which tests or examinations make sense now?', checked: false, isNew: false },
+        { id: 'q3', text: 'What should I watch for, and when should I come back?', checked: false, isNew: false }
+      ],
+      insights: [],
+      reminders: [{ text: 'Current medication and supplements', isNew: false }, { text: 'When it started and what makes it better or worse', isNew: false }]
+    };
+    return s.hasFile ? this.addLab(sheet) : sheet;
+  }
+  addLab(sheet) {
+    const lab = this.labItems();
+    return { ...sheet, questions: this.capQ(lab.questions.concat(sheet.questions)), insights: lab.insights, reminders: this.capR(sheet.reminders.concat(lab.reminders)) };
+  }
+  build() {
+    this.setState({ screen: 'building' });
+    this.later(() => this.setState((s) => ({
+      screen: 'chat', sheet: this.makeSheet(s), sheetDot: true,
+      messages: [{ kind: 'bot', text: "Your Talk Sheet is drafted" + (s.name.trim() ? ', ' + s.name.trim() : '') + ". While you wait, tell me more and I'll keep it up to date. You can also add a lab report with + File." }]
+    })), 1600);
+  }
+  reply(userMsg, botText, change, pill) {
+    this.setState((s) => ({ messages: s.messages.concat([userMsg]), typing: true, startersUsed: true, draft: '' }));
+    this.later(() => {
+      this.setState((s) => ({ messages: s.messages.concat([{ kind: 'bot', text: botText }]), typing: false, syncing: true }));
+      this.later(() => this.setState((s) => {
+        const next = change(s.sheet);
+        return { sheet: { ...next, version: s.sheet.version + 1 }, syncing: false, sheetDot: true, messages: s.messages.concat([{ kind: 'pill', text: pill }]) };
+      }), 1400);
+    }, 1000);
+  }
+  addQuestion(text) {
+    return (sheet) => ({ ...sheet, questions: this.capQ(sheet.questions.concat([{ id: 'c' + sheet.version, text, checked: false, isNew: true }])) });
+  }
+  attachFile() {
+    if (this.state.hasFile) return;
+    if (this.state.screen !== 'chat') { this.setState({ hasFile: true }); return; }
+    this.setState({ hasFile: true });
+    this.reply({ kind: 'file', text: 'Laborbefund_Alex_Weber.pdf' },
+      'I read your lab report on this device. Two values are flagged: ferritin is low at 11.0 ng/mL, and TSH is slightly high at 4.85 mIU/L. Ferritin is your iron store; TSH is the signal that steers the thyroid. Both are worth asking about. I cannot tell you what they mean for you, your doctor can.',
+      (sheet) => this.addLab(sheet), 'Added lab notes and 2 questions to your Talk Sheet');
+  }
+  send(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const text = this.state.draft.trim();
+    if (!text || this.state.typing || this.state.syncing) return;
+    const short = text.length > 44 ? text.slice(0, 41) + '...' : text;
+    this.reply({ kind: 'user', text }, "Noted. I've put that under \"Don't forget to mention\" so it doesn't get lost in the room.",
+      (sheet) => ({ ...sheet, reminders: this.capR(sheet.reminders.concat([{ text: short, isNew: true }])) }), 'Added 1 reminder to your Talk Sheet');
+  }
+  renderVals() {
+    const s = this.state;
+    const sel = (on) => on ? { bg: '#0F6B5E', fg: '#FFFFFF', bd: '#0F6B5E' } : { bg: '#FFFFFF', fg: '#12211F', bd: '#C5D2CE' };
+    const sheet = s.sheet;
+    const busy = s.typing || s.syncing;
+    const known = this.props.clinicKnown ?? true;
+    const name = s.name.trim();
+    const spec = this.cur();
+    return {
+      isLanding: s.screen === 'landing', name: s.name, otherSpec: s.otherSpec,
+      showClinic: known && !s.pickSpec, showPicker: !known || s.pickSpec,
+      specLabel: s.otherSpec.trim() || s.specialty || 'General practice',
+      reasonTitle: (name ? 'Hi ' + name + ', what' : 'What') + ' brings you in today?',
+      sheetTitle: name ? name + "'s Talk Sheet" : 'Talk Sheet',
+      banner: s.skipped ? 'Chat freely. Your Talk Sheet in the top right fills in as we talk, ready whenever you get called.' : 'Your Talk Sheet is ready in the top right if you get called now. Still waiting? Keep chatting to refine it.',
+      specChips: Object.keys(this.specs()).map((label) => { const on = s.specialty === label && !s.otherSpec.trim(); return { label, on, ...sel(on), pick: () => this.setState({ specialty: label, otherSpec: '', symptoms: [] }) }; }),
+      onName: (e) => this.setState({ name: e.target.value }),
+      onOther: (e) => this.setState({ otherSpec: e.target.value, specialty: e.target.value.trim() ? '' : 'General practice', symptoms: [] }),
+      changeSpec: () => this.setState({ pickSpec: true }),
+      start: () => this.setState({ screen: 'reason' }),
+      backToLanding: () => this.setState({ screen: 'landing' }),
+      skip: () => this.skip(),
+      isReason: s.screen === 'reason', isSymptoms: s.screen === 'symptoms', isBuilding: s.screen === 'building', isChat: s.screen === 'chat',
+      visit: s.visit, worry: s.worry, draft: s.draft, typing: s.typing, syncing: s.syncing, notSyncing: !s.syncing,
+      sheetLabel: s.syncing ? 'Syncing' : 'Talk Sheet', sheetDot: s.sheetDot && !s.syncing, sheetOpen: s.sheetOpen, hasFile: s.hasFile,
+      hasSheet: !!sheet, noSheet: !sheet, version: sheet ? sheet.version : 0, opening: sheet ? sheet.opening : '',
+      hasInsights: !!sheet && sheet.insights.length > 0, insights: sheet ? sheet.insights : [],
+      reminders: sheet ? sheet.reminders : [],
+      questions: sheet ? sheet.questions.map((q) => ({ ...q, fg: q.checked ? '#51615E' : '#12211F',
+        toggle: () => this.setState((st) => ({ sheet: { ...st.sheet, questions: st.sheet.questions.map((x) => x.id === q.id ? { ...x, checked: !x.checked } : x) } })) })) : [],
+      reasons: spec.reasons.map((r) => ({ ...r, pick: () => this.setState({ visit: r.label, screen: 'symptoms' }) })),
+      chips: spec.chips.map((label) => {
+        const on = s.symptoms.includes(label);
+        return { label, on, ...sel(on), toggle: () => this.setState((st) => ({ symptoms: on ? st.symptoms.filter((x) => x !== label) : st.symptoms.concat([label]) })) };
+      }),
+      durations: ['Days', 'Weeks', 'Months'].map((label) => ({ label, on: s.duration === label, ...sel(s.duration === label), pick: () => this.setState({ duration: label }) })),
+      messages: s.messages.map((m) => ({ text: m.text, isBot: m.kind === 'bot', isUser: m.kind === 'user', isFile: m.kind === 'file', isPill: m.kind === 'pill' })),
+      showStarters: !s.startersUsed && !busy,
+      starters: [
+        { label: 'Help me explain my timeline', bot: 'A clear timeline helps most: when it started, how often it happens, and whether it is getting better or worse. Start with the first day you noticed it, then say what a typical day looks like now.', q: 'Could this be linked to changes in sleep, stress or diet over this period?' },
+        { label: 'What tests might come up?', bot: 'Doctors often start with a conversation and a physical check, and sometimes a blood test. It is fine to ask which tests are planned and what each one would show.', q: 'Would a blood test, for example blood count, iron or thyroid, be useful?' },
+        { label: 'What should I not forget to say?', bot: 'Mention anything that changed recently: new medication, travel, illness in the family, or big changes at work or home. Small details often matter.', q: 'Is there anything in my history or family history that matters here?' }
+      ].map((p) => ({ label: p.label, pick: () => this.reply({ kind: 'user', text: p.label }, p.bot, this.addQuestion(p.q), 'Added 1 question to your Talk Sheet') })),
+      onWorry: (e) => this.setState({ worry: e.target.value }),
+      onDraft: (e) => this.setState({ draft: e.target.value }),
+      backToReason: () => this.setState({ screen: 'reason' }),
+      build: () => this.build(),
+      send: (e) => this.send(e),
+      attachFile: () => this.attachFile(),
+      openSheet: () => this.setState({ sheetOpen: true, sheetDot: false }),
+      closeSheet: () => this.setState((st) => ({ sheetOpen: false, sheet: st.sheet ? { ...st.sheet, questions: st.sheet.questions.map((q) => ({ ...q, isNew: false })), reminders: st.sheet.reminders.map((r) => ({ ...r, isNew: false })) } : null })),
+      wipe: () => { this.timers.forEach(clearTimeout); this.timers = []; this.setState(this.fresh()); }
+    };
+  }
+}
+</script>
+</body>
+</html>
