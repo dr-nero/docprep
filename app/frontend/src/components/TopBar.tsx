@@ -7,6 +7,8 @@ import { Logo } from './Logo'
 export function TopBar({ session }: SessionProps) {
   const { state, actions } = session
   const fileInput = useRef<HTMLInputElement>(null)
+  /** The app name is shown during onboarding only; chat and Talk Sheet keep the bar minimal. */
+  const onboarding = state.screen !== 'chat'
 
   const onFile = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
@@ -18,9 +20,12 @@ export function TopBar({ session }: SessionProps) {
     <div className="flex h-[72px] flex-none items-center justify-between gap-2 border-b border-line-soft bg-surface px-4">
       <div className="flex min-w-0 items-center gap-2">
         <Logo size={38} />
-        <div className="flex w-fit items-center gap-1.5 whitespace-nowrap rounded-full bg-tint px-2.5 py-1 text-[12px] font-semibold text-accent-dark">
-          <span className="h-1.5 w-1.5 rounded-full bg-ok" />
-          On-Device · Offline
+        <div className="flex min-w-0 flex-col gap-0.5">
+          {onboarding && <div className="truncate text-[17px] font-semibold leading-tight">Smarter Patient</div>}
+          <div className={`flex w-fit items-center gap-1.5 whitespace-nowrap rounded-full bg-tint font-semibold text-accent-dark ${onboarding ? 'px-2 py-0.5 text-[11px]' : 'px-2.5 py-1 text-[12px]'}`}>
+            <span className="h-1.5 w-1.5 rounded-full bg-ok" />
+            On-Device · Offline
+          </div>
         </div>
       </div>
       <div className="flex flex-none items-center gap-2">

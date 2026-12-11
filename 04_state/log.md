@@ -74,3 +74,4 @@ last_updated: 2026-12-11
 
 - Product name is now "Smarter Patient" (Niels): page title, step 1 footnote, chat prompt, video brief, plan, README, CLAUDE.md. Repo, folders, Docker image and `DOCPREP_*` settings keep `docprep`.
 - The app name is not shown in the chat or Talk Sheet views (top bar there is logo, "On-Device · Offline", File, Talk Sheet). Captures re-taken.
+- 16:45: app name shown in the top bar during onboarding (steps 1-3 and building), not in chat or Talk Sheet (Niels). Captures re-taken.

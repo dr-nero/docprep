@@ -1,0 +1,58 @@
+{
+  "p2_01": {
+    "start": 60.5,
+    "slot": 10.0,
+    "duration": 4.2,
+    "wav": "/Users/niels/Documents/Claude/Projects/amd-hackathon/03_pitch/video_build/vo/p2_01.wav",
+    "text": "A doctor's appointment in Germany lasts under eight minutes on average."
+  },
+  "p2_02": {
+    "start": 70.5,
+    "slot": 10.0,
+    "duration": 5.736,
+    "wav": "/Users/niels/Documents/Claude/Projects/amd-hackathon/03_pitch/video_build/vo/p2_02.wav",
+    "text": "Patients arrive nervous, forget their questions, and don't understand their own lab report."
+  },
+  "p2_03": {
+    "start": 80.5,
+    "slot": 10.0,
+    "duration": 4.272,
+    "wav": "/Users/niels/Documents/Claude/Projects/amd-hackathon/03_pitch/video_build/vo/p2_03.wav",
+    "text": "But before those minutes, there is the waiting room. We put it to work."
+  },
+  "p3_01": {
+    "start": 90.4,
+    "slot": 6.0,
+    "duration": 3.216,
+    "wav": "/Users/niels/Documents/Claude/Projects/amd-hackathon/03_pitch/video_build/vo/p3_01.wav",
+    "text": "Open the app and say who you're seeing and why you're here."
+  },
+  "p3_02": {
+    "start": 96.2,
+    "slot": 6.0,
+    "duration": 6.432,
+    "wav": "/Users/niels/Documents/Claude/Projects/amd-hackathon/03_pitch/video_build/vo/p3_02.wav",
+    "text": "Add your lab report if you have one, tap what you're noticing, and your Talk Sheet is ready, even if you're called right away."
+  },
+  "p3_03": {
+    "start": 102.4,
+    "slot": 7.0,
+    "duration": 4.344,
+    "wav": "/Users/niels/Documents/Claude/Projects/amd-hackathon/03_pitch/video_build/vo/p3_03.wav",
+    "text": "Still waiting? Keep chatting. Every answer sharpens the sheet."
+  },
+  "p3_04": {
+    "start": 109.4,
+    "slot": 7.0,
+    "duration": 5.496,
+    "wav": "/Users/niels/Documents/Claude/Projects/amd-hackathon/03_pitch/video_build/vo/p3_04.wav",
+    "text": "In the room you have your opening, your questions to tick off, and your lab values in plain language."
+  },
+  "p3_05": {
+    "start": 116.3,
+    "slot": 4.0,
+    "duration": 2.952,
+    "wav": "/Users/niels/Documents/Claude/Projects/amd-hackathon/03_pitch/video_build/vo/p3_05.wav",
+    "text": "Smart Patient. Ready when your name is called."
+  }
+}
