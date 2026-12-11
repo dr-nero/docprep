@@ -3,17 +3,17 @@
 
 @theme {
   --font-sans: "Inter Variable", system-ui, sans-serif;
-  --color-ground: #f4f7f6;
+  --color-ground: #f1f8f5;
   --color-surface: #ffffff;
   --color-ink: #12211f;
   --color-ink-soft: #33423f;
   --color-muted: #51615e;
-  --color-accent: #0f6b5e;
-  --color-accent-dark: #0a4f45;
-  --color-tint: #e1f0ec;
-  --color-line: #c5d2ce;
-  --color-line-soft: #dce5e2;
-  --color-ok: #1e9e6a;
+  --color-accent: #14906a;
+  --color-accent-dark: #0b6b50;
+  --color-tint: #e2f6ee;
+  --color-line: #cfdcd7;
+  --color-line-soft: #e1eae6;
+  --color-ok: #22b888;
   --color-warn: #f2a33a;
   --color-warn-bg: #fff1d6;
   --color-warn-fg: #7a4700;
@@ -27,5 +27,8 @@
 }
 
 html, body, #root { height: 100%; }
-body { margin: 0; background: #dfe7e4; color: var(--color-ink); font-family: var(--font-sans); }
+body { margin: 0; background: linear-gradient(160deg, #eef8f4, #dff3ea); color: var(--color-ink); font-family: var(--font-sans); }
 button { cursor: pointer; }
+
+/* Primary actions: the green gradient from the design. */
+.btn-primary { background-image: linear-gradient(90deg, #15a377, #3dd6a0); }

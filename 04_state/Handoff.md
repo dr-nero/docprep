@@ -11,7 +11,7 @@ Frontend and backend built; they run together against a stand-in model (15:20). 
 
 ## Last done
 
-- Frontend `app/frontend` (pushed, `95db66b`): all screens, `MockProvider` (default) and `BackendProvider`.
+- Frontend `app/frontend`: restyled to the designers' design of 16:00 (`00_inbox/new design.jpg`, "Smart Patient", Talk Sheet as card deck); all screens, `MockProvider` (default) and `BackendProvider`.
 - Backend `app/backend` (pushed): see its `README.md` for run, settings, endpoints and what is checked in code.
 - Docker: `app/Dockerfile`, `app/compose.yaml`, `app/DOCKER.md`; built and run on the Mac against a stand-in model.
 - Plan `01_plan/plan.md`; mockup https://claude.ai/artifact/B4tUCBUBkRQkR1yu3PwKsg (source in `01_plan/mockup/`).

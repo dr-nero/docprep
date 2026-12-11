@@ -4,7 +4,7 @@ import type { Duration } from '../types'
 const DURATIONS: Exclude<Duration, ''>[] = ['Days', 'Weeks', 'Months']
 
 const sel = (on: boolean) =>
-  on ? 'bg-accent text-white border-accent' : 'bg-white text-ink border-line'
+  on ? 'btn-primary bg-accent text-white border-accent' : 'bg-white text-ink border-line'
 
 export function Symptoms({ session }: SessionProps) {
   const { state, actions, config } = session
@@ -71,7 +71,7 @@ export function Symptoms({ session }: SessionProps) {
       <button
         type="button"
         onClick={() => actions.buildSheet()}
-        className="mt-auto min-h-[54px] rounded-[14px] border-none bg-accent text-[17px] font-bold text-white"
+        className="mt-auto min-h-[54px] rounded-[14px] border-none btn-primary bg-accent text-[17px] font-bold text-white"
       >
         Build My Talk Sheet
       </button>

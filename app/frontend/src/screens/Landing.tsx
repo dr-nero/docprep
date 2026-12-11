@@ -39,7 +39,7 @@ export function Landing({ session }: SessionProps) {
                   type="button"
                   aria-pressed={on}
                   onClick={() => actions.pickSpecialty(label)}
-                  className={`min-h-11 rounded-full border px-4 text-[15px] font-semibold ${on ? 'border-accent bg-accent text-white' : 'border-line bg-surface text-ink'}`}
+                  className={`min-h-11 rounded-full border px-4 text-[15px] font-semibold ${on ? 'border-accent btn-primary bg-accent text-white' : 'border-line bg-surface text-ink'}`}
                 >
                   {label}
                 </button>
@@ -56,10 +56,10 @@ export function Landing({ session }: SessionProps) {
         </div>
       )}
       <div className="mt-auto flex flex-col gap-3">
-        <button type="button" onClick={() => actions.goTo('reason')} className="min-h-[54px] rounded-[14px] border-none bg-accent text-[17px] font-bold text-white">
+        <button type="button" onClick={() => actions.goTo('reason')} className="min-h-[54px] rounded-[14px] border-none btn-primary bg-accent text-[17px] font-bold text-white">
           Get ready for my appointment
         </button>
-        <p className="m-0 text-xs leading-normal text-muted">Everything stays on this device. DocPrep helps you prepare and does not diagnose.</p>
+        <p className="m-0 text-xs leading-normal text-muted">Everything stays on this device. Smart Patient helps you prepare and does not diagnose.</p>
       </div>
     </div>
   )

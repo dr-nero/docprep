@@ -47,3 +47,10 @@ last_updated: 2026-12-11
 - `app/Dockerfile` (one image: backend serves the built frontend on port 8000), `app/compose.yaml` (host networking for Linux, `stub` profile with a stand-in model), `app/DOCKER.md`.
 - Frontend: `?provider=mock` or `?provider=backend` in the URL overrides the build setting.
 - Checked on this Mac: image builds (650 MB) and the full flow runs in the container against the stand-in model. Not checked on the Ubuntu laptop.
+
+## 16:15 – Claude Fable 5.2 – New design applied
+
+- Designers' design (`00_inbox/new design.jpg`) applied to the frontend: name "Smart Patient" with logo, "On Device · Offline" pill, `File [n]` button, green gradient palette, Talk Sheet as a card deck (opening, reminders, questions, lab insights only with a file) with progress bar, "Next Card" and "Ready for Visit".
+- Added beyond the design, because the flow needs them: "Sheet" button in the top bar (hidden while the sheet is open), "Back to chat" and "Wipe Session" on every card.
+- Not taken from the design: its sample content (interpretive lab statements, age in the context pill) and data shapes (reminders with title and detail, opening as labelled bullets). The contract is unchanged.
+- Checked in headless Chrome on the mock: all four cards fit 390×844 without scrolling, full flow incl. wipe. Plan updated (decision 8 replaces decision 4).

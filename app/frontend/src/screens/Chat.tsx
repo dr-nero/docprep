@@ -38,7 +38,7 @@ export function Chat({ session }: SessionProps) {
             )
           if (m.kind === 'user')
             return (
-              <div key={m.id} className="max-w-[280px] self-end whitespace-pre-wrap rounded-[16px_16px_4px_16px] bg-accent px-3.5 py-3 text-[15px] leading-normal text-white">
+              <div key={m.id} className="max-w-[280px] self-end whitespace-pre-wrap rounded-[16px_16px_4px_16px] btn-primary bg-accent px-3.5 py-3 text-[15px] leading-normal text-white">
                 {m.text}
               </div>
             )
@@ -94,7 +94,7 @@ export function Chat({ session }: SessionProps) {
           type="submit"
           aria-label="Send"
           disabled={busy}
-          className="flex h-[46px] w-[46px] items-center justify-center rounded-xl border-none bg-accent text-white disabled:opacity-50"
+          className="flex h-[46px] w-[46px] items-center justify-center rounded-xl border-none btn-primary bg-accent text-white disabled:opacity-50"
         >
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M5 12h14M13 6l6 6-6 6" />

@@ -5,7 +5,7 @@ last_updated: 2026-12-11
 
 # DocPrep plan
 
-State of 11.12.2026, 14:55. Sources: the user journey from Gemini (`00_inbox/linear for the first 5 minutes, in case the patie....md`), the Claude review (`02_reviews/claude/2026-12-11_review-gemini-architecture-plan.md`) and Niels' decisions in chat.
+State of 11.12.2026, 16:15. Sources: the user journey from Gemini (`00_inbox/linear for the first 5 minutes, in case the patie....md`), the Claude review (`02_reviews/claude/2026-12-11_review-gemini-architecture-plan.md`) and Niels' decisions in chat.
 
 Interactive mockup of the journey: https://claude.ai/artifact/B4tUCBUBkRQkR1yu3PwKsg (scripted, no model).
 
@@ -20,6 +20,7 @@ Interactive mockup of the journey: https://claude.ai/artifact/B4tUCBUBkRQkR1yu3P
 | 5 | GAIA stays out of the main flow. Chat and sheet sync call Lemonade directly. | Niels, 14:50 |
 | 6 | Image upload is in scope. If it does not work by the freeze, it stays in the UI as a mocked feature. | Niels, 14:50 |
 | 7 | Latency is not a design constraint: a powerful laptop runs the model, and the presentation needs no live demo. | Niels, 14:50 |
+| 8 | New visual design from the designers (`00_inbox/new design.jpg`): app name "Smart Patient", green palette, and the Talk Sheet as a deck of cards (opening, reminders, questions, lab insights only with a file), one card per screen. This replaces decision 4 (whole sheet on one screen); the size limits stay. | Designers, 16:00 |
 
 ## User journey
 
@@ -28,7 +29,7 @@ Interactive mockup of the journey: https://claude.ai/artifact/B4tUCBUBkRQkR1yu3P
 3. **Symptoms.** Chips that depend on the doctor type, duration (days, weeks, months), one free-text worry, then "Build My Talk Sheet".
 4. **Chat.** Starter prompts and free text. Each turn can update the Talk Sheet; the top bar shows a spinner while it syncs and a dot when it changed.
 5. **File.** "+ File" in the top bar at any time: PDF or image. The file appears as a chip in the chat, flagged values are explained, and the sheet takes them in.
-6. **Talk Sheet.** Full screen, large type, one screen. "Wipe Session" clears everything.
+6. **Talk Sheet.** A deck of three or four cards with a progress bar: opening script, don't forget to mention, questions, and lab insights when a file is attached. "Next Card", then "Ready for Visit". "Wipe Session" clears everything.
 
 The top bar (On-Device pill, + File, Talk Sheet) is on every screen.
 
