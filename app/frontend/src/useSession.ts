@@ -1,17 +1,15 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { provider } from './provider'
 import type { ChatItem, Session, SessionActions, SessionState } from './session'
-import { DEFAULT_SPECIALTY, SPECIALTIES } from './specialties'
+import { DEFAULT_SPECIALTY, SPECIALTIES, VISIT_TYPES, matchSpecialty } from './specialties'
 import type { TalkSheet } from './types'
 
 const newSessionId = () => 'local-' + Math.random().toString(36).slice(2, 10)
 
-const clinicKnown = new URLSearchParams(window.location.search).get('clinic') !== 'unknown'
-
 const initial = (): SessionState => ({
-  screen: 'landing', name: '', clinicKnown, pickingSpecialty: false, specialty: DEFAULT_SPECIALTY, otherSpecialty: '',
-  visitType: '', symptoms: [], duration: '', worry: '', skipped: false, items: [], typing: false, syncing: false,
-  sheet: null, sheetOpen: false, sheetUpdated: false, fileCount: 0, startersUsed: false,
+  screen: 'landing', name: '', specialty: DEFAULT_SPECIALTY, otherSpecialty: '',
+  visitType: VISIT_TYPES[0], symptoms: [], duration: '', worry: '', skipped: false, items: [], typing: false, syncing: false,
+  sheet: null, sheetOpen: false, sheetUpdated: false, fileCount: 0, files: [], startersUsed: false,
 })
 
 let itemSeq = 0
@@ -30,7 +28,7 @@ export function useSession(): Session {
   const stateRef = useRef(state)
   stateRef.current = state
   const sessionId = useRef(newSessionId())
-  const pendingFile = useRef<File | null>(null)
+  const pendingFiles = useRef<File[]>([])
 
   const patch = useCallback((p: Partial<SessionState> | ((s: SessionState) => Partial<SessionState>)) => {
     setState((s) => ({ ...s, ...(typeof p === 'function' ? p(s) : p) }))
@@ -39,7 +37,7 @@ export function useSession(): Session {
   const actions = useMemo<SessionActions>(() => {
     const fail = (id: string) => {
       if (id !== sessionId.current) return
-      patch((s) => ({ typing: false, syncing: false, screen: s.sheet ? 'chat' : 'reason', items: s.sheet ? [...s.items, item('bot', 'Something went wrong on this device. Please try again.')] : s.items }))
+      patch((s) => ({ typing: false, syncing: false, screen: s.sheet ? 'chat' : 'symptoms', items: s.sheet ? [...s.items, item('bot', 'Something went wrong on this device. Please try again.')] : s.items }))
     }
 
     const upload = async (file: File) => {
@@ -69,17 +67,17 @@ export function useSession(): Session {
         ])
         if (id !== sessionId.current) return
         patch({ screen: 'chat', sheet: res.talk_sheet, sheetUpdated: true, items: [item('bot', res.assistant_greeting)] })
-        if (pendingFile.current) { const f = pendingFile.current; pendingFile.current = null; void upload(f) }
+        const queued = pendingFiles.current
+        pendingFiles.current = []
+        for (const f of queued) await upload(f)
       } catch { fail(id) }
     }
 
     return {
       setName: (name) => patch({ name }),
-      showSpecialtyPicker: () => patch({ pickingSpecialty: true }),
-      pickSpecialty: (label) => patch({ specialty: label, otherSpecialty: '', symptoms: [] }),
-      setOtherSpecialty: (text) => patch({ otherSpecialty: text, specialty: text.trim() ? '' : DEFAULT_SPECIALTY, symptoms: [] }),
+      setOtherSpecialty: (text) => patch((s) => { const specialty = matchSpecialty(text); return { otherSpecialty: text, specialty, symptoms: specialty === s.specialty ? s.symptoms : [] } }),
       goTo: (screen) => patch({ screen }),
-      pickVisitType: (label) => patch({ visitType: label, screen: 'symptoms' }),
+      setVisitType: (label) => patch({ visitType: label }),
       toggleSymptom: (label) => patch((s) => ({ symptoms: s.symptoms.includes(label) ? s.symptoms.filter((x) => x !== label) : [...s.symptoms, label] })),
       setDuration: (duration) => patch({ duration }),
       setWorry: (worry) => patch({ worry }),
@@ -115,17 +113,24 @@ export function useSession(): Session {
 
       attachFile: (file) => {
         const s = stateRef.current
-        if (s.screen === 'chat') { patch((st) => ({ fileCount: st.fileCount + 1 })); void upload(file) }
-        else { pendingFile.current = file; patch({ fileCount: 1 }) }
+        const meta = { name: file.name, size: file.size, type: file.type }
+        patch((st) => ({ fileCount: st.fileCount + 1, files: [...st.files, meta] }))
+        if (s.screen === 'chat') void upload(file)
+        else pendingFiles.current = [...pendingFiles.current, file]
       },
 
+      removeFile: (index) => {
+        if (stateRef.current.screen === 'chat' || stateRef.current.screen === 'building') return
+        pendingFiles.current = pendingFiles.current.filter((_, i) => i !== index)
+        patch((st) => ({ files: st.files.filter((_, i) => i !== index), fileCount: Math.max(0, st.fileCount - 1) }))
+      },
       openSheet: () => patch({ sheetOpen: true, sheetUpdated: false }),
       closeSheet: () => patch((s) => ({ sheetOpen: false, sheet: s.sheet ? { ...s.sheet, questions: s.sheet.questions.map((q) => ({ ...q, is_new: false })) } : null })),
       toggleQuestion: (qid) => patch((s) => ({ sheet: s.sheet ? { ...s.sheet, questions: s.sheet.questions.map((q) => (q.id === qid ? { ...q, checked: !q.checked } : q)) } : null })),
       wipe: () => {
         const old = sessionId.current
         sessionId.current = newSessionId()
-        pendingFile.current = null
+        pendingFiles.current = []
         void provider.wipe(old).catch(() => {})
         setState(initial())
       },

@@ -61,3 +61,11 @@ last_updated: 2026-12-11
 - App captures for the video in `03_pitch/screens/`: 12 PNGs at 1170×2532 and a 32 s recording, taken from the scripted demo mode with the synthetic persona Lisa.
 - Local test containers `docprep-app` and `docprep-stub` are running on Niels' Mac (http://localhost:8000); Docker Desktop was started by this session.
 - Wrap-up done: Handoff rewritten, open points listed there.
+
+## 16:30 – Claude Fable 5.2 – Three-step onboarding
+
+- Note: the two entries above were written at about 15:55 and 16:10; their headings run about 20 minutes ahead.
+- Designers' onboarding (`00_inbox/onboarding_design.jpg`) built: step 1 basic info (name, doctor type as text, visit reason select), step 2 upload (file picker, camera, attached list with remove, skip), step 3 symptoms (chips with check marks, segmented duration, worry). Shared `Step` frame with progress bar. Top bar now logo + "On-Device · Offline" + `File [n]`; the Talk Sheet button appears from the chat on.
+- Removed with it: clinic card, per-specialty visit reasons, jump into chat. Symptom chips follow the typed doctor type by keyword (added a gynaecology set).
+- Deviation: attached files show "Stays on this device" instead of "Parsed locally", because they are only read after the sheet is built.
+- Checked in headless Chrome on the mock: full flow incl. file from step 2, no overflow on any step or card. Captures in `03_pitch/screens/` re-taken; video brief part 3 and plan updated (decision 9).

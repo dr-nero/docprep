@@ -10,9 +10,6 @@ export interface SpecialtyConfig {
 
 export const DEFAULT_SPECIALTY = 'General practice'
 
-/** Sample clinic shown when the clinic is "known" (QR code or booking). Synthetic. */
-export const SAMPLE_CLINIC = { name: 'Praxis Lindenhof', specialty: DEFAULT_SPECIALTY }
-
 const r = (label: string, hint: string): VisitReason => ({ label, hint })
 
 export const SPECIALTIES: Record<string, SpecialtyConfig> = {
@@ -32,6 +29,22 @@ export const SPECIALTIES: Record<string, SpecialtyConfig> = {
     reasons: [r('New Pain or Injury', 'Something started or happened'), r('Follow-Up', 'Back about a known issue'), r('Imaging Results', 'X-ray or MRI results'), r('Before or After Surgery', 'Preparation or recovery')],
     symptoms: ['Back pain', 'Knee', 'Shoulder', 'Stiffness', 'Numbness', 'Swelling'],
   },
+}
+
+SPECIALTIES.Gynaecology = {
+  reasons: [],
+  symptoms: ['Night sweats', 'Brain fog', 'Irregular periods', 'Fatigue', 'Irritability', 'Pain', 'Headache', 'Sleep issues'],
+}
+
+/** "What brings you today?" options, the same for every doctor. */
+export const VISIT_TYPES = ['New Symptom', 'Follow-up', 'Routine Checkup']
+
+const KEYWORDS: [string, string][] = [['gyn', 'Gynaecology'], ['derm', 'Dermatology'], ['skin', 'Dermatology'], ['cardio', 'Cardiology'], ['heart', 'Cardiology'], ['ortho', 'Orthopaedics']]
+
+/** Picks the symptom set for a doctor type the patient typed; general practice if nothing matches. */
+export function matchSpecialty(text: string): string {
+  const t = text.toLowerCase()
+  return KEYWORDS.find(([k]) => t.includes(k))?.[1] ?? DEFAULT_SPECIALTY
 }
 
 export const STARTER_PROMPTS = ['Help me explain my timeline', 'What tests might come up?', 'What should I not forget to say?']

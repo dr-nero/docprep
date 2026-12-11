@@ -9,7 +9,7 @@ VITE_PROVIDER=backend npm run dev   # talks to the FastAPI backend on localhost:
 npm run build                       # static files in dist/
 ```
 
-- `?clinic=unknown` in the URL shows the landing screen without a recognised clinic.
+- `?provider=mock` or `?provider=backend` in the URL overrides the build setting.
 - `src/provider/` is the only place that talks to a model: `MockProvider` (scripted) and `BackendProvider` (`/api/*`).
 - `src/useSession.ts` holds all state and logic; screens and components only render the `session` prop.
 - The font is bundled (`@fontsource-variable/inter`); nothing loads from a CDN, so the UI works offline.

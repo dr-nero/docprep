@@ -11,11 +11,11 @@ App built and containerised; video production starts (16:35). Hacking ends 17:00
 
 ## Last done
 
-- Frontend `app/frontend`: all screens in the designers' design ("Smart Patient", green palette, Talk Sheet as card deck). `MockProvider` (scripted) and `BackendProvider`; `?provider=mock` in the URL forces the scripted demo.
+- Frontend `app/frontend`: all screens in the designers' design ("Smart Patient", green palette, three-step onboarding, Talk Sheet as card deck). `MockProvider` (scripted) and `BackendProvider`; `?provider=mock` in the URL forces the scripted demo.
 - Backend `app/backend`: FastAPI in front of any OpenAI-compatible model server (default Lemonade, `localhost:13305`); limits, number check and red-flag sentence in code. 4 tests pass against a fake model.
 - Docker: `app/Dockerfile`, `app/compose.yaml`, `app/DOCKER.md`. Built and run on the Mac against a stand-in model.
 - Video: brief in `03_pitch/2026-12-11_demo-video-brief.md`, captures in `03_pitch/screens/`.
-- Plan `01_plan/plan.md` (decisions 1-8); first mockup https://claude.ai/artifact/B4tUCBUBkRQkR1yu3PwKsg (old look, source in `01_plan/mockup/`).
+- Plan `01_plan/plan.md` (decisions 1-9); first mockup https://claude.ai/artifact/B4tUCBUBkRQkR1yu3PwKsg (old look, source in `01_plan/mockup/`).
 - Everything is pushed to `https://github.com/dr-nero/docprep` (public). Commits and pushes need no further permission (see `CLAUDE.md`).
 
 ## Next step

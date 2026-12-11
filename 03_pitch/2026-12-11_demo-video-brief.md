@@ -1,6 +1,6 @@
 # Demo video brief: Smart Patient
 
-For producing the 2-minute demo video with AI image and video tools. Written 11.12.2026, 16:30. Paste the whole file as context, then work shot by shot.
+For producing the 2-minute demo video with AI image and video tools. Written 11.12.2026; captures and part 3 updated 16:30 for the three-step onboarding. Paste the whole file as context, then work shot by shot.
 
 ## The video in one sentence
 
@@ -48,8 +48,8 @@ Generate one character sheet image for Lisa and one for the doctor first, and us
 | 1 | 0:00–0:08 | Establishing | Wide shot of a full doctor's waiting room on a grey winter afternoon in Berlin, patients on wooden chairs, wall clock, rain on the window, Lisa sitting in the middle looking at the clock | Slow push-in towards Lisa | Clock ticking, muffled coughs. Text: "14:10. Appointment was at 13:30." |
 | 2 | 0:08–0:16 | Boredom | Medium shot of Lisa slumped in her chair, old magazines on the table, a number display on the wall | Time-lapse feel: people around her change, she stays | Music: flat, slow |
 | 3 | 0:16–0:25 | Worry | Close-up of Lisa's face, thinking, a crumpled lab report sticking out of her tote bag | Slow orbit; faint floating question marks or blurred thought fragments around her | Text: "What was I going to ask again?" |
-| 4 | 0:25–0:35 | The turn | Over-the-shoulder shot of Lisa's hands holding a phone with a green app screen, a small QR code sign on the wall next to her | Camera drops from the sign to the phone; screen glows green | Music turns focused. Replace the phone screen in the edit with `screens/01-landing-clinic.png` |
-| 5 | 0:35–0:45 | Preparing | Medium close-up of Lisa, now upright and focused, tapping on her phone, photographing the lab report | Quick cuts: tap, tap, photo, a satisfied nod | Insert `screens/04-symptoms.png` and `screens/08-chat-file.png` as phone screen. Text: "No signal needed. Nothing leaves the phone." |
+| 4 | 0:25–0:35 | The turn | Over-the-shoulder shot of Lisa's hands holding a phone with a green app screen | Camera moves in over her shoulder; screen glows green | Music turns focused. Replace the phone screen in the edit with `screens/01-basic-info.png` |
+| 5 | 0:35–0:45 | Preparing | Medium close-up of Lisa, now upright and focused, tapping on her phone, photographing the lab report | Quick cuts: tap, tap, photo, a satisfied nod | Insert `screens/04-symptoms.png` and `screens/07-chat-file.png` as phone screen. Text: "No signal needed. Nothing leaves the phone." |
 | 6 | 0:45–0:52 | Called in | Lisa standing up as a receptionist calls her, phone in hand, confident | Tracking shot following her down a bright corridor | Music lifts |
 | 7 | 0:52–1:00 | The visit | Bright consultation room, Lisa and the doctor at a desk, Lisa reading from her phone, the doctor nodding and smiling | Slow push-in on both; Lisa ticks something off on the phone | Insert `screens/11-card-questions.png`. Text: "Seven minutes. Every one of them used." |
 
@@ -73,9 +73,9 @@ Generate one character sheet image for Lisa and one for the doctor first, and us
 
 | Time | Capture | Caption | Voice-over |
 |---|---|---|---|
-| 1:30–1:36 | `01-landing-clinic.png`, `03-visit-reason.png` | "Scan, say hello" | "Scan the code in the waiting room and say why you're here." |
-| 1:36–1:42 | `04-symptoms.png`, `05-building.png` | "Two taps to a first brief" | "Two quick steps, and your Talk Sheet is ready, even if you're called right away." |
-| 1:42–1:49 | `07-chat-reply.png`, `08-chat-file.png` | "Keep talking, add your lab report" | "Still waiting? Keep chatting, or add your lab report. Every answer sharpens the sheet." |
+| 1:30–1:36 | `01-basic-info.png` | "Step 1: who and why" | "Open the app and say who you're seeing and why you're here." |
+| 1:36–1:42 | `03-upload-attached.png`, `04-symptoms.png`, `05-building.png` | "Add a report, tap your symptoms" | "Add your lab report if you have one, tap what you're noticing, and your Talk Sheet is ready, even if you're called right away." |
+| 1:42–1:49 | `07-chat-file.png`, `08-chat-reply.png` | "Still waiting? Keep talking" | "Still waiting? Keep chatting. Every answer sharpens the sheet." |
 | 1:49–1:56 | `09-card-opening.png` → `11-card-questions.png` → `12-card-lab.png` | "Your Talk Sheet: opening, reminders, questions, lab notes" | "In the room you have your opening, your questions to tick off, and your lab values in plain language." |
 | 1:56–2:00 | Logo, tagline, "Runs on your device with AMD Lemonade" | End card | "Smart Patient. Ready when your name is called." |
 
@@ -87,8 +87,7 @@ Generate one character sheet image for Lisa and one for the doctor first, and us
 - **Not yet true, do not show or say:** that MedGemma 2 or any specific model produced the answers in the captures. The captures come from the scripted demo mode. If a real model runs on the AMD laptop before the edit is final, re-record there and then name the model.
 - **Never:** "diagnoses", "tells you what you have", "replaces the doctor". The line is: prepares the conversation, explains terms in general, the doctor decides.
 - **GAIA** is not built. Do not show its logo as "used"; "next step" is fine.
-- The landing screen mentions a Doctolib booking as one way the clinic could be known. That is a concept, not an integration; crop it or keep it out of close-ups.
-- The lab report and "Praxis Lindenhof" are synthetic. Do not add a real clinic's or lab's name or logo.
+- The lab report and the persona are synthetic. Do not add a real clinic's or lab's name or logo.
 
 ## End card
 

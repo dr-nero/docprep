@@ -1,7 +1,14 @@
 import type { SpecialtyConfig } from './specialties'
 import type { Duration, TalkSheet } from './types'
 
-export type Screen = 'landing' | 'reason' | 'symptoms' | 'building' | 'chat'
+/** landing = step 1 (basic info), upload = step 2, symptoms = step 3. */
+export type Screen = 'landing' | 'upload' | 'symptoms' | 'building' | 'chat'
+
+export interface AttachedFile {
+  name: string
+  size: number
+  type: string
+}
 
 export interface ChatItem {
   id: string
@@ -13,12 +20,9 @@ export interface ChatItem {
 export interface SessionState {
   screen: Screen
   name: string
-  /** True when the clinic came from a QR code or booking; false shows the specialty picker at once. */
-  clinicKnown: boolean
-  /** User tapped "Seeing a different doctor?". */
-  pickingSpecialty: boolean
-  /** One of the keys of SPECIALTIES, or '' when otherSpecialty is typed. */
+  /** Key of SPECIALTIES matched from what the patient typed (decides the symptom chips). */
   specialty: string
+  /** Doctor type as typed by the patient. */
   otherSpecialty: string
   visitType: string
   symptoms: string[]
@@ -36,17 +40,16 @@ export interface SessionState {
   /** Sheet changed since it was last opened (pulsing dot). */
   sheetUpdated: boolean
   fileCount: number
+  /** Files attached so far, in order. */
+  files: AttachedFile[]
   startersUsed: boolean
 }
 
 export interface SessionActions {
   setName(name: string): void
-  showSpecialtyPicker(): void
-  pickSpecialty(label: string): void
   setOtherSpecialty(text: string): void
-  goTo(screen: 'landing' | 'reason' | 'symptoms'): void
-  /** Sets the visit type and moves to the symptoms screen. */
-  pickVisitType(label: string): void
+  goTo(screen: 'landing' | 'upload' | 'symptoms'): void
+  setVisitType(label: string): void
   toggleSymptom(label: string): void
   setDuration(duration: Duration): void
   setWorry(text: string): void
@@ -56,6 +59,8 @@ export interface SessionActions {
   skipToChat(): void
   sendMessage(text: string): void
   attachFile(file: File): void
+  /** Only before the Talk Sheet is built; later files are already part of the conversation. */
+  removeFile(index: number): void
   openSheet(): void
   closeSheet(): void
   toggleQuestion(id: string): void
