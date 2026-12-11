@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smarter Patient – pitch</title>
+<style>
+@font-face { font-family: Inter; src: url("../../app/frontend/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+@page { size: 1920px 1080px; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: Inter, system-ui, sans-serif; color: #12211f; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.slide { width: 1920px; height: 1080px; padding: 90px 110px; position: relative; overflow: hidden; page-break-after: always; break-after: page; background: linear-gradient(160deg, #f4fbf8, #dff3ea); display: flex; flex-direction: column; }
+.slide:last-child { page-break-after: auto; break-after: auto; }
+.kicker { font-size: 26px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #0b6b50; margin-bottom: 18px; }
+h1 { font-size: 112px; line-height: 1.02; font-weight: 700; margin: 0; letter-spacing: -0.02em; }
+h2 { font-size: 68px; line-height: 1.08; font-weight: 700; margin: 0 0 36px; letter-spacing: -0.015em; max-width: 1500px; }
+p { font-size: 34px; line-height: 1.4; margin: 0; color: #33423f; }
+.lead { font-size: 44px; line-height: 1.3; color: #12211f; max-width: 1200px; }
+.green { color: #0e8f69; }
+.foot { position: absolute; left: 110px; right: 110px; bottom: 44px; display: flex; justify-content: space-between; font-size: 20px; color: #51615e; }
+.row { display: flex; gap: 48px; flex: 1; min-height: 0; }
+.col { flex: 1; display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+.card { background: #fff; border: 1px solid #dbe7e2; border-radius: 28px; padding: 40px 44px; display: flex; flex-direction: column; gap: 14px; }
+.card h3 { margin: 0; font-size: 38px; font-weight: 700; }
+.card p { font-size: 28px; }
+.num { font-size: 150px; font-weight: 700; line-height: 1; background: linear-gradient(90deg, #15a377, #3dd6a0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.phone { width: 300px; flex: none; border-radius: 40px; border: 9px solid #12211f; overflow: hidden; background: #fff; box-shadow: 0 24px 50px rgba(18, 33, 31, 0.18); }
+.phone img { display: block; width: 100%; }
+.phones { display: flex; gap: 40px; justify-content: center; align-items: flex-start; }
+.cap { text-align: center; font-size: 24px; font-weight: 600; color: #0b6b50; margin-top: 18px; width: 300px; }
+.pill { display: inline-flex; align-items: center; gap: 12px; padding: 10px 22px; border-radius: 999px; background: #e2f6ee; color: #0b6b50; font-size: 26px; font-weight: 600; width: fit-content; }
+.dot { width: 14px; height: 14px; border-radius: 50%; background: #22b888; }
+.box { border-radius: 24px; padding: 30px 34px; background: #fff; border: 2px solid #cfe3db; font-size: 30px; font-weight: 600; text-align: center; min-width: 330px; }
+.box small { display: block; font-size: 22px; font-weight: 400; color: #51615e; margin-top: 8px; }
+.box.hero { background: linear-gradient(90deg, #15a377, #3dd6a0); color: #fff; border: none; }
+.box.hero small { color: #eafff6; }
+.arrow { font-size: 54px; color: #0e8f69; align-self: center; }
+ul { margin: 0; padding-left: 36px; display: flex; flex-direction: column; gap: 16px; font-size: 30px; line-height: 1.35; color: #33423f; }
+table { border-collapse: collapse; width: 100%; font-size: 30px; }
+td { padding: 20px 24px; border-bottom: 1px solid #cfe3db; vertical-align: top; }
+td:first-child { font-weight: 600; width: 46%; }
+.ok { color: #0b6b50; font-weight: 600; } .todo { color: #8a5200; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<section class="slide" style="justify-content: center; gap: 36px">
+  <div style="display: flex; align-items: center; gap: 28px">
+    <svg width="120" height="120" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M22 14h9a5 5 0 0 1 5 5v7a5 5 0 0 1-5 5h-1v4l-5-4h-3a5 5 0 0 1-5-5v-7a5 5 0 0 1 5-5z" fill="#a9ecd2"/><path d="M9 5h13a6 6 0 0 1 6 6v9a6 6 0 0 1-6 6h-7l-6 5v-5.2A6 6 0 0 1 3 20v-9a6 6 0 0 1 6-6z" fill="#22b888"/><path d="M15.5 11v9M11 15.500h9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <div class="pill"><span class="dot"></span>On-Device · Offline</div>
+  </div>
+  <h1>Smarter Patient</h1>
+  <p class="lead">Ready in two minutes if your name gets called.<br><span class="green">Smarter every minute you wait.</span></p>
+  <div class="foot"><span>LOCAL HACK · Copernicus Berlin × AMD · 11 December 2026</span><span>github.com/dr-nero/docprep</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">The problem</div>
+  <h2>The appointment is short. The patient is unprepared.</h2>
+  <div class="row">
+    <div class="card col" style="justify-content: center">
+      <div class="num">7.6 min</div>
+      <p>is the average length of a doctor's appointment in Germany.</p>
+    </div>
+    <div class="col">
+      <div class="card"><h3>Nervous and forgetful</h3><p>Questions that were clear at home are gone in the room.</p></div>
+      <div class="card"><h3>A lab report nobody explained</h3><p>Values and abbreviations the patient cannot read.</p></div>
+      <div class="card"><h3>And before that: the waiting room</h3><p>Twenty, forty minutes of looking at a clock.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Source for 7.6 minutes: international comparison of consultation length, as cited in BMC Family Practice (2019)</span><span>2</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">The idea</div>
+  <h2>Put the waiting room to work.</h2>
+  <div class="row" style="align-items: center">
+    <div class="col" style="gap: 34px">
+      <p class="lead">Smarter Patient is a companion on your phone that prepares you for the conversation with your doctor while you wait.</p>
+      <ul>
+        <li><b>Three quick steps</b> and you have a Talk Sheet, even if you are called early.</li>
+        <li><b>Still waiting?</b> Chat or add your lab report. The sheet gets sharper.</li>
+        <li><b>In the room:</b> your opening, your questions, your values in plain language.</li>
+      </ul>
+      <p style="font-size: 28px">A preparation coach. It does not diagnose, and the doctor decides.</p>
+    </div>
+    <div class="phones" style="flex: none">
+      <div><div class="phone"><img src="../screens/04-symptoms.png" alt=""></div></div>
+      <div><div class="phone"><img src="../screens/11-card-questions.png" alt=""></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Smarter Patient</span><span>3</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">The product</div>
+  <h2 style="margin-bottom: 26px">From "hello" to a Talk Sheet in two minutes.</h2>
+  <div class="phones">
+    <div><div class="phone"><img src="../screens/01-basic-info.png" alt=""></div><div class="cap">1 · Who and why</div></div>
+    <div><div class="phone"><img src="../screens/03-upload-attached.png" alt=""></div><div class="cap">2 · Add a report</div></div>
+    <div><div class="phone"><img src="../screens/07-chat-file.png" alt=""></div><div class="cap">3 · Keep talking</div></div>
+    <div><div class="phone"><img src="../screens/09-card-opening.png" alt=""></div><div class="cap">4 · Your opening</div></div>
+    <div><div class="phone"><img src="../screens/12-card-lab.png" alt=""></div><div class="cap">5 · Lab values, explained</div></div>
+  </div>
+  <div class="foot"><span>Screens from the scripted demo mode, synthetic patient "Lisa"</span><span>4</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Why local</div>
+  <h2>Health data should not leave the waiting room.</h2>
+  <div style="display: flex; gap: 26px; justify-content: center; margin: 50px 0 80px">
+    <div class="box">Phone UI<small>React · works offline</small></div>
+    <div class="arrow">→</div>
+    <div class="box">Backend<small>FastAPI · checks in code</small></div>
+    <div class="arrow">→</div>
+    <div class="box hero">Local model<small>AMD Lemonade on the device</small></div>
+  </div>
+  <div class="row" style="flex: none">
+    <div class="card col"><h3>No cloud</h3><p>Inference goes to a model server on the same machine. The interface loads nothing from the internet.</p></div>
+    <div class="card col"><h3>Safety is code, not a prompt</h3><p>Every number on the sheet must occur in the patient's document. Urgent symptoms get a fixed "tell the staff now".</p></div>
+    <div class="card col"><h3>Swappable model</h3><p>One interface to the model: a laptop today, the phone itself tomorrow.</p></div>
+  </div>
+  <div class="foot"><span>Smarter Patient</span><span>5</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Where we are</div>
+  <h2>Built today, and what comes next.</h2>
+  <div class="row">
+    <div class="col">
+      <table>
+        <tr><td>Phone interface, all screens</td><td class="ok">Built and tested</td></tr>
+        <tr><td>Backend with safety checks</td><td class="ok">Built and tested</td></tr>
+        <tr><td>One Docker image for the AMD laptop</td><td class="ok">Built</td></tr>
+        <tr><td>Real model through AMD Lemonade</td><td class="todo">Next: connect and tune</td></tr>
+        <tr><td>AMD GAIA agent for document questions</td><td class="todo">Next</td></tr>
+        <tr><td>Photos of reports via the model's vision</td><td class="todo">Written, to be tested</td></tr>
+      </table>
+    </div>
+    <div class="card" style="width: 560px; flex: none; justify-content: center">
+      <h3>After the hackathon</h3>
+      <ul style="font-size: 27px">
+        <li>Run on the phone itself</li>
+        <li>Clinic check-in by QR code</li>
+        <li>German and other languages</li>
+        <li>Pilot in one practice</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Smarter Patient</span><span>6</span></div>
+</section>
+
+<section class="slide" style="justify-content: center; gap: 40px">
+  <div class="kicker">Smarter Patient</div>
+  <h1 style="font-size: 96px">Seven minutes with the doctor.<br><span class="green">Every one of them used.</span></h1>
+  <p class="lead">Private by design. Prepared by the time your name is called.</p>
+  <div class="foot"><span>Two developers, two designers · LOCAL HACK, Copernicus Berlin × AMD</span><span>github.com/dr-nero/docprep</span></div>
+</section>
+
+</body>
+</html>

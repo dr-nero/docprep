@@ -82,3 +82,17 @@ last_updated: 2026-12-11
 - Root `README.md` rewritten as the project's front page: tagline, four screenshots, problem, what it does, why local, architecture diagram, how to try it, honest status table, repository map.
 - Seen, not touched: another session's video build in `03_pitch/video_build/` and `03_pitch/video_assets/` (untracked), and a new lab report PDF in `00_inbox/` (git-ignored as an inbox PDF).
 - Wrap-up: Handoff rewritten.
+
+
+## 16:41 – Antigravity – Demo video produced (Option B)
+
+- Produced both 2:00 1080p H.264 MP4s (30 fps, 48 kHz stereo AAC): `03_pitch/smart-patient-demo.mp4` (with neural English voice-over, music, SFX) and `03_pitch/smart-patient-demo-no-vo.mp4` (music + SFX only, for live narration).
+- Part 1 (0:00–1:00): generated consistent Lisa and Doctor character sheets (`03_pitch/video_assets/char_*.jpg`) and 10 cutscene keyframes; perspective-composited real `01-basic-info.png` onto Lisa's glowing phone screen behind her thumb in Shot 4, plus floating phone insets (`04-symptoms.png`, `07-chat-file.png`, `11-card-questions.png`) and smooth camera motion.
+- Part 2 (1:00–1:30): clean mint motion graphics — `7.6 min` clock wedge with verified citation (*Irving et al., BMJ Open 2017*), speech bubble dissolving piece by piece (dropped unverified "half"), 7 waiting-room chairs turning green into the Smart Patient logo.
+- Part 3 (1:30–2:00): real 1170×2532 captures inside a titanium phone frame covering the three-step onboarding, chat, and Talk Sheet cards, ending on the end card (`Team Smarter Patient`, `AMD Lemonade`, repo link).
+- Checked visually across contact sheets of all parts (`review_p1.jpg`, `review_p2_p3_v2.jpg`) and verified exact `120.0s` duration with `ffprobe`; video binaries and `video_build/` left untracked pending decision on pushing binaries to the public repo.
+
+## 16:50 – Claude Fable 5.2 – Pitch deck
+
+- Pitch as PDF: `03_pitch/Smarter_Patient_pitch.pdf` (7 slides, 16:9): title, problem, idea, product, why local, status and next steps, close. Source `03_pitch/pitch/pitch.html`, rendered with headless Chrome.
+- The deck states the status as it is: real model through Lemonade and GAIA are listed as next steps; screenshots are labelled as scripted demo mode. Team names are not on it.

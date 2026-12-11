@@ -7,7 +7,7 @@ last_updated: 2026-12-11
 
 ## Current phase
 
-App finished for the day and containerised; video is in production in another session (16:40). Hacking ends 17:00, presentations 17:15. No real model has been connected yet.
+App finished for the day and containerised; 2-minute demo video produced (`03_pitch/smart-patient-demo.mp4` + `03_pitch/smart-patient-demo-no-vo.mp4`, 16:41). Hacking ends 17:00, presentations 17:15. No real model has been connected yet.
 
 ## Last done
 
@@ -15,13 +15,13 @@ App finished for the day and containerised; video is in production in another se
 - Backend `app/backend`: FastAPI in front of any OpenAI-compatible model server (default Lemonade, `localhost:13305`); limits, number check and red-flag sentence in code. 4 tests pass against a fake model.
 - Docker: `app/Dockerfile`, `app/compose.yaml`, `app/DOCKER.md`. Built and run on the Mac against a stand-in model.
 - Root `README.md`: front page with screenshots, architecture and an honest status table.
-- Video: brief in `03_pitch/2026-12-11_demo-video-brief.md`, captures in `03_pitch/screens/`. A build is under way in `03_pitch/video_build/` (another session; untracked so far).
+- Video: both 2:00 1080p H.264 MP4 deliverables rendered and visually verified (`03_pitch/smart-patient-demo.mp4` with neural VO + music/SFX, and `03_pitch/smart-patient-demo-no-vo.mp4` without VO; 23 MB each, exact 120.0s). Source assets in `03_pitch/video_assets/`, scripts & intermediates in `03_pitch/video_build/` (untracked).
 - Plan `01_plan/plan.md` (decisions 1-9). The first mockup at https://claude.ai/artifact/B4tUCBUBkRQkR1yu3PwKsg shows the old look.
 - Pushed to `https://github.com/dr-nero/docprep` (public). Commits and pushes need no further permission (see `CLAUDE.md`).
 
 ## Next step
 
-1. Finish the video and submit on `localhack.copernicusberlin.org`.
+1. Review/play `03_pitch/smart-patient-demo.mp4` (and `smart-patient-demo-no-vo.mp4`) before 17:00, decide if any tweak is needed, and submit on `localhack.copernicusberlin.org`.
 2. On the AMD laptop (Ubuntu): install Lemonade and a model, `docker compose up --build -d` in `app/`, check `/api/health`, run the flow, tune `app/backend/docprep/prompts.py` on real output.
 
 ## Open decisions
