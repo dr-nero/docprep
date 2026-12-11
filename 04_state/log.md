@@ -96,3 +96,10 @@ last_updated: 2026-12-11
 
 - Pitch as PDF: `03_pitch/Smarter_Patient_pitch.pdf` (7 slides, 16:9): title, problem, idea, product, why local, status and next steps, close. Source `03_pitch/pitch/pitch.html`, rendered with headless Chrome.
 - The deck states the status as it is: real model through Lemonade and GAIA are listed as next steps; screenshots are labelled as scripted demo mode. Team names are not on it.
+
+
+## 16:53 – Antigravity – Part 1 revision and push
+
+- Updated Part 1 (0:00–1:00) to narrate and caption the core problem (40 min waiting for a 7-minute visit, unreadable lab reports, questions slipping away, privacy barrier against cloud AI) and the need for a private local on-device solution.
+- Removed the angled over-the-shoulder phone shot (`shot4` around 0:33) and replaced it with clean straight-on floating phone overlays (`01-basic-info.png` → `04-symptoms.png` → `07-chat-file.png` → `11-card-questions.png`).
+- Re-mixed both audio tracks, re-encoded both 120.0s 1080p MP4s (`03_pitch/smart-patient-demo.mp4` and `03_pitch/smart-patient-demo-no-vo.mp4`), verified visually (`review_p1_v2.jpg`), ignored intermediate `video_build/` and `video_assets/`, and pushed final MP4s to `origin/main`.

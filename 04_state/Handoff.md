@@ -15,7 +15,7 @@ App finished for the day and containerised; 2-minute demo video produced (`03_pi
 - Backend `app/backend`: FastAPI in front of any OpenAI-compatible model server (default Lemonade, `localhost:13305`); limits, number check and red-flag sentence in code. 4 tests pass against a fake model.
 - Docker: `app/Dockerfile`, `app/compose.yaml`, `app/DOCKER.md`. Built and run on the Mac against a stand-in model.
 - Root `README.md`: front page with screenshots, architecture and an honest status table.
-- Video: both 2:00 1080p H.264 MP4 deliverables rendered and visually verified (`03_pitch/smart-patient-demo.mp4` with neural VO + music/SFX, and `03_pitch/smart-patient-demo-no-vo.mp4` without VO; 23 MB each, exact 120.0s). Source assets in `03_pitch/video_assets/`, scripts & intermediates in `03_pitch/video_build/` (untracked).
+- Video: both 2:00 1080p H.264 MP4 deliverables rendered, visually verified, and pushed to `origin/main` (`03_pitch/smart-patient-demo.mp4` with full Part 1–3 neural VO + music/SFX explaining the waiting-room/privacy problem and solution, and `03_pitch/smart-patient-demo-no-vo.mp4` without VO; ~22–23 MB each, exact 120.0s; angled 0:33 phone shot removed). Intermediate build files (`03_pitch/video_build/`, `03_pitch/video_assets/`) are git-ignored.
 - Plan `01_plan/plan.md` (decisions 1-9). The first mockup at https://claude.ai/artifact/B4tUCBUBkRQkR1yu3PwKsg shows the old look.
 - Pushed to `https://github.com/dr-nero/docprep` (public). Commits and pushes need no further permission (see `CLAUDE.md`).
 
@@ -29,7 +29,6 @@ App finished for the day and containerised; 2-minute demo video produced (`03_pi
 - Model: MedGemma 2 E4B or Gemma 4 fallback, by measurement on the AMD laptop.
 - GAIA: not built. Build the document agent on the AMD laptop, or present it as a next step.
 - Design vs. contract: the design shows reminders with title and detail and a labelled opening; the app keeps single-line reminders and sentence bullets.
-- Whether the video build files (`03_pitch/video_build/`, incl. MP4s) go into the public repo.
 - The new lab report in `00_inbox/` names a lab ("MVZ Labor Spree Berlin"): check that this is not a real lab's name before it appears in the video or on stage.
 
 ## Blockers
