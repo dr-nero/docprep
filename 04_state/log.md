@@ -75,3 +75,10 @@ last_updated: 2026-12-11
 - Product name is now "Smarter Patient" (Niels): page title, step 1 footnote, chat prompt, video brief, plan, README, CLAUDE.md. Repo, folders, Docker image and `DOCPREP_*` settings keep `docprep`.
 - The app name is not shown in the chat or Talk Sheet views (top bar there is logo, "On-Device · Offline", File, Talk Sheet). Captures re-taken.
 - 16:45: app name shown in the top bar during onboarding (steps 1-3 and building), not in chat or Talk Sheet (Niels). Captures re-taken.
+
+## 16:40 – Claude Fable 5.2 – README and wrap-up
+
+- Note: the headings of the last entries run ahead of the clock; this one is written at 16:40.
+- Root `README.md` rewritten as the project's front page: tagline, four screenshots, problem, what it does, why local, architecture diagram, how to try it, honest status table, repository map.
+- Seen, not touched: another session's video build in `03_pitch/video_build/` and `03_pitch/video_assets/` (untracked), and a new lab report PDF in `00_inbox/` (git-ignored as an inbox PDF).
+- Wrap-up: Handoff rewritten.
