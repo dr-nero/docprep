@@ -1,4 +1,4 @@
-/** Smart Patient mark: two chat bubbles with a plus. Drawn inline so nothing loads from outside. */
+/** Smarter Patient mark: two chat bubbles with a plus. Drawn inline so nothing loads from outside. */
 export function Logo({ size = 40 }: { size?: number }) {
   return (
     <svg aria-hidden="true" width={size} height={size} viewBox="0 0 40 40" fill="none">

@@ -20,7 +20,7 @@ Interactive mockup of the journey: https://claude.ai/artifact/B4tUCBUBkRQkR1yu3P
 | 5 | GAIA stays out of the main flow. Chat and sheet sync call Lemonade directly. | Niels, 14:50 |
 | 6 | Image upload is in scope. If it does not work by the freeze, it stays in the UI as a mocked feature. | Niels, 14:50 |
 | 7 | Latency is not a design constraint: a powerful laptop runs the model, and the presentation needs no live demo. | Niels, 14:50 |
-| 8 | New visual design from the designers (`00_inbox/new design.jpg`): app name "Smart Patient", green palette, and the Talk Sheet as a deck of cards (opening, reminders, questions, lab insights only with a file), one card per screen. This replaces decision 4 (whole sheet on one screen); the size limits stay. | Designers, 16:00 |
+| 8 | New visual design from the designers (`00_inbox/new design.jpg`): app name "Smarter Patient", green palette, and the Talk Sheet as a deck of cards (opening, reminders, questions, lab insights only with a file), one card per screen. This replaces decision 4 (whole sheet on one screen); the size limits stay. | Designers, 16:00 |
 | 9 | New onboarding from the designers (`00_inbox/onboarding_design.jpg`): three steps with a progress bar. 1 basic info (first name, doctor type as free text, visit reason from a list), 2 optional upload of reports, 3 symptoms, duration and worry. This replaces decisions 2 and 3: no clinic recognition, no per-specialty visit reasons, no jump into chat. | Designers, 16:13 |
 
 ## User journey

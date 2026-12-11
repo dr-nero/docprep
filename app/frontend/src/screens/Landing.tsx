@@ -32,7 +32,7 @@ export function Landing({ session }: SessionProps) {
           ))}
         </select>
       </div>
-      <p className="m-0 text-[12px] leading-normal text-muted">Everything stays on this device. Smart Patient helps you prepare and does not diagnose.</p>
+      <p className="m-0 text-[12px] leading-normal text-muted">Everything stays on this device. Smarter Patient helps you prepare and does not diagnose.</p>
     </Step>
   )
 }

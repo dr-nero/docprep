@@ -1,6 +1,6 @@
-# DocPrep
+# Smarter Patient
 
-Prepare for a doctor's appointment with an app that runs a local AI model: useful input for the upcoming conversation while you sit in the waiting room. Nothing leaves the device.
+Repository name: `docprep`. Prepare for a doctor's appointment with an app that runs a local AI model: useful input for the upcoming conversation while you sit in the waiting room. Nothing leaves the device.
 
 Built at **LOCAL HACK | Copernicus Berlin × AMD**, Berlin, 11.12.2026, on AMD Lemonade and AMD GAIA.
 

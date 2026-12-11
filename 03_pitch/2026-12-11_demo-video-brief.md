@@ -1,10 +1,10 @@
-# Demo video brief: Smart Patient
+# Demo video brief: Smarter Patient
 
 For producing the 2-minute demo video with AI image and video tools. Written 11.12.2026; captures and part 3 updated 16:30 for the three-step onboarding. Paste the whole file as context, then work shot by shot.
 
 ## The video in one sentence
 
-A patient turns the dead time in the waiting room into preparation with Smart Patient, and walks into a doctor's visit that goes well, because the app runs on a local model and nothing leaves the device.
+A patient turns the dead time in the waiting room into preparation with Smarter Patient, and walks into a doctor's visit that goes well, because the app runs on a local model and nothing leaves the device.
 
 **Tagline:** Ready in two minutes if your name gets called. Smarter every minute you wait.
 
@@ -19,7 +19,7 @@ A patient turns the dead time in the waiting room into preparation with Smart Pa
 
 | | |
 |---|---|
-| Name | Smart Patient |
+| Name | Smarter Patient |
 | Logo | Two overlapping green chat bubbles, the front one with a white plus |
 | Gradient | `#15A377` → `#3DD6A0` (left to right) |
 | Dark green (text) | `#0B6B50` |
@@ -77,7 +77,7 @@ Generate one character sheet image for Lisa and one for the doctor first, and us
 | 1:36–1:42 | `03-upload-attached.png`, `04-symptoms.png`, `05-building.png` | "Add a report, tap your symptoms" | "Add your lab report if you have one, tap what you're noticing, and your Talk Sheet is ready, even if you're called right away." |
 | 1:42–1:49 | `07-chat-file.png`, `08-chat-reply.png` | "Still waiting? Keep talking" | "Still waiting? Keep chatting. Every answer sharpens the sheet." |
 | 1:49–1:56 | `09-card-opening.png` → `11-card-questions.png` → `12-card-lab.png` | "Your Talk Sheet: opening, reminders, questions, lab notes" | "In the room you have your opening, your questions to tick off, and your lab values in plain language." |
-| 1:56–2:00 | Logo, tagline, "Runs on your device with AMD Lemonade" | End card | "Smart Patient. Ready when your name is called." |
+| 1:56–2:00 | Logo, tagline, "Runs on your device with AMD Lemonade" | End card | "Smarter Patient. Ready when your name is called." |
 
 `screens/walkthrough-390x844.webm` is a 32-second recording of the same flow. It is only 390×844, so use it for timing or as a small inset, and the PNGs (1170×2532) for full-quality frames.
 
@@ -91,7 +91,7 @@ Generate one character sheet image for Lisa and one for the doctor first, and us
 
 ## End card
 
-Smart Patient · the tagline · LOCAL HACK, Copernicus Berlin × AMD, 11.12.2026 · github.com/dr-nero/docprep · team names.
+Smarter Patient · the tagline · LOCAL HACK, Copernicus Berlin × AMD, 11.12.2026 · github.com/dr-nero/docprep · team names.
 
 ## Deliverable
 

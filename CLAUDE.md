@@ -1,8 +1,8 @@
-# DocPrep – working rules for Claude and other agents
+# Smarter Patient (repo `docprep`) – working rules for Claude and other agents
 
 ## What this is
 
-DocPrep is our entry for **LOCAL HACK | Copernicus Berlin × AMD** (Berlin, GLS Campus, 11.12.2026). It is a waiting-room companion that helps a patient prepare for a doctor's appointment, running on a local model with no cloud. The event brief is in `00_inbox/`.
+Smarter Patient (working title was DocPrep; repo, folders, Docker image and settings keep the name `docprep`) is our entry for **LOCAL HACK | Copernicus Berlin × AMD** (Berlin, GLS Campus, 11.12.2026). It is a waiting-room companion that helps a patient prepare for a doctor's appointment, running on a local model with no cloud. The event brief is in `00_inbox/`.
 
 - **Deadlines (CET):** hacking ends **17:00**, presentation prep 17:00–17:15, demos and judging 17:15–19:00.
 - **Team:** 4 people (2 developers, 2 designers). Niels is one of them and works with Claude in this folder.

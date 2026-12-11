@@ -69,3 +69,8 @@ last_updated: 2026-12-11
 - Removed with it: clinic card, per-specialty visit reasons, jump into chat. Symptom chips follow the typed doctor type by keyword (added a gynaecology set).
 - Deviation: attached files show "Stays on this device" instead of "Parsed locally", because they are only read after the sheet is built.
 - Checked in headless Chrome on the mock: full flow incl. file from step 2, no overflow on any step or card. Captures in `03_pitch/screens/` re-taken; video brief part 3 and plan updated (decision 9).
+
+## 16:40 – Claude Fable 5.2 – Renamed to Smarter Patient
+
+- Product name is now "Smarter Patient" (Niels): page title, step 1 footnote, chat prompt, video brief, plan, README, CLAUDE.md. Repo, folders, Docker image and `DOCPREP_*` settings keep `docprep`.
+- The app name is not shown in the chat or Talk Sheet views (top bar there is logo, "On-Device · Offline", File, Talk Sheet). Captures re-taken.
