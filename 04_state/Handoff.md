@@ -13,11 +13,12 @@ Frontend and backend built; they run together against a stand-in model (15:20). 
 
 - Frontend `app/frontend` (pushed, `95db66b`): all screens, `MockProvider` (default) and `BackendProvider`.
 - Backend `app/backend` (pushed): see its `README.md` for run, settings, endpoints and what is checked in code.
+- Docker: `app/Dockerfile`, `app/compose.yaml`, `app/DOCKER.md`; built and run on the Mac against a stand-in model.
 - Plan `01_plan/plan.md`; mockup https://claude.ai/artifact/B4tUCBUBkRQkR1yu3PwKsg (source in `01_plan/mockup/`).
 
 ## Next step
 
-On the AMD laptop (Ubuntu): install Lemonade and a model, start the backend, check `/api/health`, then run the flow with `VITE_PROVIDER=backend` and tune the prompts in `app/backend/docprep/prompts.py` on real output. Steps are in `app/backend/README.md` (Lemonade commands there are from the docs, untested).
+On the AMD laptop (Ubuntu): install Lemonade and a model, then `docker compose up --build -d` in `app/` (see `app/DOCKER.md`), check `/api/health`, run the flow and tune the prompts in `app/backend/docprep/prompts.py` on real output. Steps are in `app/backend/README.md` (Lemonade commands there are from the docs, untested).
 
 ## Open decisions
 

@@ -41,3 +41,9 @@ last_updated: 2026-12-11
 - Checked: 4 pytest tests against a fake model; full flow frontend → backend → stand-in model server (`dev/stub_llm.py`) in headless Chrome, incl. PDF upload and wipe.
 - Not tested with a real model (no Lemonade on this Mac, AMD laptop not ready). Prompts are untuned. GAIA document agent and image reading via vision are not verified; GAIA is not built. Not committed yet.
 - 15:25: Niels: commits and pushes in this project need no further permission (recorded in `CLAUDE.md`). Backend pushed.
+
+## 15:40 – Claude Fable 5.2 – Docker
+
+- `app/Dockerfile` (one image: backend serves the built frontend on port 8000), `app/compose.yaml` (host networking for Linux, `stub` profile with a stand-in model), `app/DOCKER.md`.
+- Frontend: `?provider=mock` or `?provider=backend` in the URL overrides the build setting.
+- Checked on this Mac: image builds (650 MB) and the full flow runs in the container against the stand-in model. Not checked on the Ubuntu laptop.
