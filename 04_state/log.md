@@ -11,3 +11,17 @@ last_updated: 2026-12-11
 - `git init` on `main`, remote `origin` = `dr-nero/docprep` (public, empty). No commit, no push. Event PDFs and `_archive/` are git-ignored.
 - Review written: `02_reviews/claude/2026-12-11_review-gemini-architecture-plan.md`. Main points: cut vision, voice and PWA from the critical path, decide the model by measurement at 13:50, demo on the laptop in airplane mode.
 - Found: this machine is a MacBook M2 with 8 GB RAM, so the audit the plan asks for has to run on the Ryzen laptop.
+
+## 14:00 – Claude Fable 5.2 – First commit and interactive mockup
+
+- First commit `0eb252c` on `main`, local only. Not pushed (the push was blocked; Niels approved a commit).
+- User journey decided with Gemini: `00_inbox/linear for the first 5 minutes, in case the patie....md` (2-step intake → Talk Sheet v1 → chat with live sheet updates → Talk Sheet drawer, persistent top bar with + File and Talk Sheet).
+- Interactive mockup of that journey published (private to Niels): https://claude.ai/artifact/B4tUCBUBkRQkR1yu3PwKsg. Replies are scripted, no model connected. Source: one `.dc.html` artboard, not app code.
+- Differences between the journey and the Claude review, still open: GAIA sits in `/api/sheet/sync` (main flow), image upload is in scope, sync target is 2–4 s.
+
+## 14:55 – Claude Fable 5.2 – Journey additions, plan, push
+
+- Decisions by Niels (14:50): landing screen with name and clinic or doctor type; visit-reason screen adapts to the doctor type and offers a jump into chat; Talk Sheet fits one screen; GAIA out of the main flow; image upload in scope, mocked if it fails; latency is not a constraint and the presentation needs no live demo.
+- Plan written: `01_plan/plan.md` (decisions, journey, Talk Sheet limits, architecture, contract changes).
+- Mockup updated at the same link: landing screen, four doctor types with their own reasons and symptom chips, jump-to-chat box, full-screen one-screen Talk Sheet (max 4 questions, 3 reminders). The grey placeholder box Niels placed on the reason screen was replaced by the jump-to-chat box.
+- Pushed `main` to `origin`.
