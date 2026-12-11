@@ -103,3 +103,9 @@ last_updated: 2026-12-11
 - Updated Part 1 (0:00–1:00) to narrate and caption the core problem (40 min waiting for a 7-minute visit, unreadable lab reports, questions slipping away, privacy barrier against cloud AI) and the need for a private local on-device solution.
 - Removed the angled over-the-shoulder phone shot (`shot4` around 0:33) and replaced it with clean straight-on floating phone overlays (`01-basic-info.png` → `04-symptoms.png` → `07-chat-file.png` → `11-card-questions.png`).
 - Re-mixed both audio tracks, re-encoded both 120.0s 1080p MP4s (`03_pitch/smart-patient-demo.mp4` and `03_pitch/smart-patient-demo-no-vo.mp4`), verified visually (`review_p1_v2.jpg`), ignored intermediate `video_build/` and `video_assets/`, and pushed final MP4s to `origin/main`.
+
+
+## 17:01 – Antigravity – Rebranded video to "Smarter Patient"
+
+- Updated Part 2 logo reveal, Part 3 top-right watermark, end card headline, and closing VO (`"Smarter Patient. Ready when your name is called."`) from "Smart Patient" to **"Smarter Patient"**.
+- Renamed outputs to `03_pitch/smarter-patient-demo.mp4` and `03_pitch/smarter-patient-demo-no-vo.mp4`, verified frames visually, and pushed to `origin/main`.
