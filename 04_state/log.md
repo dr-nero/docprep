@@ -32,3 +32,12 @@ last_updated: 2026-12-11
 - `LocalInferenceProvider` with `MockProvider` (scripted, default) and `BackendProvider` (`/api/*`, `VITE_PROVIDER=backend`). Chat stream format assumed to be plain text; to confirm with the backend.
 - Checked: type-check and production build clean; full flow clicked through in headless Chrome at 390×844 on the mock (intake, starter prompt, file upload, free text, sheet, wipe, jump into chat); Talk Sheet fits without scrolling; no requests leave localhost.
 - Not committed or pushed yet. `BackendProvider` is untested (no backend exists).
+
+## 15:20 – Claude Fable 5.2 – Backend built
+
+- Frontend commit `95db66b` pushed (15:08).
+- `app/backend` built (FastAPI, httpx, PyMuPDF, run with uv): `/api/intake`, `/api/chat` (plain-text stream), `/api/sheet/sync`, `/api/upload`, `DELETE /api/session/{id}`, `/api/health`. Talks to any OpenAI-compatible server; default is Lemonade on `localhost:13305/api/v1`.
+- In code, not left to the model: sheet limits, number grounding against document and patient input, fixed red-flag sentence, change summary, fallbacks when the model is down.
+- Checked: 4 pytest tests against a fake model; full flow frontend → backend → stand-in model server (`dev/stub_llm.py`) in headless Chrome, incl. PDF upload and wipe.
+- Not tested with a real model (no Lemonade on this Mac, AMD laptop not ready). Prompts are untuned. GAIA document agent and image reading via vision are not verified; GAIA is not built. Not committed yet.
+- 15:25: Niels: commits and pushes in this project need no further permission (recorded in `CLAUDE.md`). Backend pushed.

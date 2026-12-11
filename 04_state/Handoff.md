@@ -7,33 +7,29 @@ last_updated: 2026-12-11
 
 ## Current phase
 
-Frontend built and running on the scripted mock (15:05). No backend yet. Hacking ends 17:00.
+Frontend and backend built; they run together against a stand-in model (15:20). No real model has been connected yet. Hacking ends 17:00.
 
 ## Last done
 
-- Frontend in `app/frontend` (see its `README.md`): all screens, mock and backend providers. Verified on the mock in headless Chrome. Not committed yet.
-- Plan: `01_plan/plan.md` (decisions 1–7, journey, Talk Sheet limits, architecture, contract changes).
-- Mockup, scripted, private to Niels: https://claude.ai/artifact/B4tUCBUBkRQkR1yu3PwKsg
-- Review of the first Gemini plan: `02_reviews/claude/2026-12-11_review-gemini-architecture-plan.md`.
-- `main` pushed to `https://github.com/dr-nero/docprep` (public).
+- Frontend `app/frontend` (pushed, `95db66b`): all screens, `MockProvider` (default) and `BackendProvider`.
+- Backend `app/backend` (pushed): see its `README.md` for run, settings, endpoints and what is checked in code.
+- Plan `01_plan/plan.md`; mockup https://claude.ai/artifact/B4tUCBUBkRQkR1yu3PwKsg (source in `01_plan/mockup/`).
 
 ## Next step
 
-Backend in `app/backend` with `/api/intake`, `/api/chat`, `/api/sheet/sync`, `/api/upload` calling Lemonade directly. GAIA document agent only after the main flow works.
+On the AMD laptop (Ubuntu): install Lemonade and a model, start the backend, check `/api/health`, then run the flow with `VITE_PROVIDER=backend` and tune the prompts in `app/backend/docprep/prompts.py` on real output. Steps are in `app/backend/README.md` (Lemonade commands there are from the docs, untested).
 
 ## Open decisions
 
-- Commit and push of `app/frontend` (needs Niels' go).
-- Chat stream format between backend and frontend (frontend assumes plain text chunks).
-- Model: MedGemma 2 E4B or Gemma 4 fallback, by measurement on the demo laptop.
-- Which laptop runs the model, and whether Lemonade runs on it.
-- Presentation format without a live demo (recorded video or click-through).
+- Model: MedGemma 2 E4B or Gemma 4 fallback, by measurement on the AMD laptop.
+- GAIA: not built. Build the document agent on the AMD laptop, or present without it.
+- Presentation format without a live demo (recorded video or click-through). The scripted mock works without any model.
 
 ## Blockers
 
-- This session runs on a MacBook M2 with 8 GB RAM; real inference needs the other laptop.
+- AMD laptop not ready; this Mac (M2, 8 GB) cannot run the model.
 
 ## Pending external input
 
 - Submission requirements on `localhack.copernicusberlin.org`.
-- Whether image input works through Lemonade (otherwise mocked, decision 6).
+- Whether image input works through Lemonade (otherwise the backend answers images with the bundled sample lab text).

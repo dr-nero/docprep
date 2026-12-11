@@ -44,7 +44,7 @@ DocPrep is our entry for **LOCAL HACK | Copernicus Berlin × AMD** (Berlin, GLS 
 
 ## Git
 
-- `origin` is public. **No commit and no push without Niels' go.** Teammates push to the same repo: pull before working, keep commits small, do not force-push.
+- `origin` is public. **Commit and push without asking** (Niels, 11.12.2026, 15:25: no permission needed in this project). Teammates push to the same repo: pull before working, keep commits small, do not force-push.
 - Never commit: model files (`*.gguf`, `*.litertlm`), tokens (`HF_TOKEN`, `.env`), the event PDFs in `00_inbox/`, or anything containing personal data.
 
 ## Product guardrails
