@@ -54,3 +54,10 @@ last_updated: 2026-12-11
 - Added beyond the design, because the flow needs them: "Sheet" button in the top bar (hidden while the sheet is open), "Back to chat" and "Wipe Session" on every card.
 - Not taken from the design: its sample content (interpretive lab statements, age in the context pill) and data shapes (reminders with title and detail, opening as labelled bullets). The contract is unchanged.
 - Checked in headless Chrome on the mock: all four cards fit 390×844 without scrolling, full flow incl. wipe. Plan updated (decision 8 replaces decision 4).
+
+## 16:35 – Claude Fable 5.2 – Wrap-up: video brief and captures
+
+- Demo video brief written: `03_pitch/2026-12-11_demo-video-brief.md` (2:00 = 1:00 game-style scene, 0:30 problem, 0:30 app walkthrough; shot list, prompts, brand values, what may be claimed).
+- App captures for the video in `03_pitch/screens/`: 12 PNGs at 1170×2532 and a 32 s recording, taken from the scripted demo mode with the synthetic persona Lisa.
+- Local test containers `docprep-app` and `docprep-stub` are running on Niels' Mac (http://localhost:8000); Docker Desktop was started by this session.
+- Wrap-up done: Handoff rewritten, open points listed there.
